@@ -181,14 +181,15 @@ function intro(){
   <p class="small center" style="margin-top:12px">10 preguntas · 1 por pantalla</p>`;
 }
 let SUB=null;
-function atras(){ if(paso===8&&SUB==='veces') return ir(8); if(paso===8&&SUB==='previo') return ir(8,'veces'); if(paso===8&&SUB==='auto') return A.part?ir(8,'previo'):ir(8); if(paso===9) return ir(8,'auto'); if(paso===0) return intro(); ir(paso-1); }
+function atras(){ if(paso===8&&SUB==='veces') return ir(8); if(paso===8&&SUB==='anios_part') return ir(8,'veces'); if(paso===8&&SUB==='previo') return ir(8,'anios_part'); if(paso===8&&SUB==='auto') return A.part?ir(8,'previo'):ir(8); if(paso===9) return ir(8,'auto'); if(paso===0) return intro(); ir(paso-1); }
 function marco(i,html,puede){
   app.innerHTML=`<button class="back" onclick="atras()">← ${i>0||SUB?'Atrás':'Inicio'}</button>
   <div class="progress"><div style="width:${(i+1)*10}%"></div></div>
   <div class="step">Pregunta ${i+1} de 10</div>${html}`;
 }
 function opciones(lista,key,val){ return `<div class="opts">${lista.map((o,ix)=>`<button class="opt ${A[key+'_i']===ix?'sel':''}" onclick="pick('${key}',${ix})">${Array.isArray(o)?o[0]:o}</button>`).join('')}</div>`; }
-let LISTA={};
+let LISTA={}; const ANIOS_PH=[2021,2022,2023,2024,2025,2026];
+function togAnio(y){ A.aniosPart=A.aniosPart||[]; A.aniosPart=A.aniosPart.includes(y)?A.aniosPart.filter(x=>x!==y):[...A.aniosPart,y].sort(); ir(8,'anios_part'); }
 function pick(key,ix){ const o=LISTA[key][ix]; A[key+'_i']=ix;
   if(key==='funcion'){A.funcion=o;}
   else if(key==='nivel'){A.nivel=o;}
@@ -196,8 +197,8 @@ function pick(key,ix){ const o=LISTA[key][ix]; A[key+'_i']=ix;
   else if(key==='grado'){A.grado=o; ir(paso); return;}
   else if(key==='horas'){A.horas=o[1];A.horasTxt=o[0];}
   else if(key==='incentivo'){A.incentivo=o==='Sí';}
-  else if(key==='part'){ A.part=ix===1; if(!A.part){A.previo=null;A.intentos=0;A.previo_i=undefined;} setTimeout(()=>ir(8,A.part?'veces':'auto'),150); return; }
-  else if(key==='veces'){ A.intentos=ix+1; setTimeout(()=>ir(8,'previo'),150); return; }
+  else if(key==='part'){ A.part=ix===1; if(!A.part){A.previo=null;A.intentos=0;A.previo_i=undefined;A.aniosPart=[];} setTimeout(()=>ir(8,A.part?'veces':'auto'),150); return; }
+  else if(key==='veces'){ A.intentos=ix+1; setTimeout(()=>ir(8,'anios_part'),150); return; }
   else if(key==='previo'){A.previo=o[1];A.previoTxt=o[0]; setTimeout(()=>ir(8,'auto'),150); return;}
   else if(key==='auto'){A.auto=o[1];}
   setTimeout(()=>ir(paso+1),150);
@@ -223,6 +224,9 @@ function ir(i,sub){ paso=i; SUB=sub||null; window.scrollTo(0,0);
   if(k==='examen'){
     if(sub==='auto'){ LISTA.auto=AUTO; marco(i,`<div class="q">¿Qué tan preparado te sientes hoy para el examen?</div><div class="hint">Sé honesto: con esto estimamos tu punto de partida.</div>${opciones(AUTO,'auto')}`); }
     else if(sub==='veces'){ LISTA.veces=['1 vez','2 veces','3 veces','4 veces','5 veces','6 veces o más']; marco(i,`<div class="q">¿Cuántas veces lo has intentado antes?</div>${opciones(LISTA.veces,'veces')}`); }
+    else if(sub==='anios_part'){ A.aniosPart=A.aniosPart||[]; marco(i,`<div class="q">¿En qué años presentaste el examen de Promoción Horizontal?</div><div class="hint">Puedes marcar varios.</div>
+      <div class="opts">${ANIOS_PH.map(y=>`<button class="opt ${A.aniosPart.includes(y)?'sel':''}" onclick="togAnio(${y})">${y}</button>`).join('')}</div>
+      <button class="btn" ${A.aniosPart.length?'':'disabled'} onclick="if(A.aniosPart.length) ir(8,'previo')">Siguiente</button>`); }
     else if(sub==='previo'){ LISTA.previo=PREVIO; marco(i,`<div class="q">¿Cuántos aciertos sacaste en tu último intento?</div>${opciones(PREVIO,'previo')}`); }
     else { LISTA.part=['Este será mi primer intento','Sí, ya he participado antes']; marco(i,`<div class="q">¿Has participado anteriormente en Promoción Horizontal, o este será tu primer intento?</div>${opciones(LISTA.part,'part')}`); }
   }
@@ -285,7 +289,7 @@ function guardar(){
     const q=new URLSearchParams(location.search);
     const fila={nombre:A.nombre,whatsapp:A.wa,estado:A.estado,funcion:A.funcion,nivel:A.nivel,sostenimiento:A.sosten,grupo:grupo(),
       anios:A.anios,grado:A.grado,normal_basica:!!A.normal,horas_cursos:A.horas,tiene_incentivo:!!A.incentivo,
-      participo_antes:!!A.part,intentos:A.intentos||0,ultimo_resultado:A.previoTxt||null,ultimo_aciertos:A.previo??null,
+      participo_antes:!!A.part,intentos:A.intentos||0,ultimo_resultado:A.previoTxt||null,anios_participacion:A.part&&A.aniosPart&&A.aniosPart.length?A.aniosPart.join(','):null,ultimo_aciertos:A.previo??null,
       preparacion:(AUTO[A.auto_i]||[])[0]||null,aciertos_hoy:c.hoyAc,sueldo_tabular:A.sueldo,zona_marginacion:!!A.marg,
       zona,meta_aciertos:meta,aciertos_minimos:raw,prob_hoy:zona==='roja'?null:Math.round(Math.min(CONFIG.probHoyMax,prob(c.hoyAc))),prob_meta:zona==='roja'?null:Math.round(prob(meta)),
       puntos_fijos:Math.round(c.fijos*100)/100,referencia_local:c.local,
@@ -318,7 +322,7 @@ function resultado(){ window.scrollTo(0,0);
   const lugarTxt=c.local?`${titulo(A.estado)} · ${A.sosten==='Estatal'?'Estatal':'Federal'} · Grupo ${g}`:`Referencia nacional · Grupo ${g}`;
   const factores=[["Antigüedad",c.fA,35],["Formación",c.fF,15],["Actualización (cursos)",c.fC,20],["Equidad",c.fE,5]];
   const meta_txt=`${meta} aciertos`;
-  const msg=encodeURIComponent(`Hola Profe Luis, soy ${A.nombre}. Hice mi Diagnóstico PH 2027: estoy en ${zona} y necesito ${meta_txt} en el examen. Quiero mi plan para ganar mi Promoción.`);
+  const msg=encodeURIComponent(`Hola Profe Luis, soy ${A.nombre}. Hice mi Diagnóstico PH 2027: estoy en ${zona} y necesito ${meta_txt} en el examen. ${A.part&&A.aniosPart&&A.aniosPart.length?`Ya lo he intentado ${A.intentos===1?'1 vez':(A.intentos||A.aniosPart.length)+' veces'} (${A.aniosPart.join(', ')}). `:'Este será mi primer intento. '}Quiero mi plan para ganar mi Promoción.`);
   app.innerHTML=`<div class="brand">Diagnóstico PH 2027 · ${lugarTxt}</div>
   <h2>${nom.toUpperCase()}, ESTE ES <span class="neon">TU RESULTADO</span></h2>
 
