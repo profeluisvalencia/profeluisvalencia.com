@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscríbete · Club de los Infoproductores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* VOICE: directo, de cierre de venta, igual que /inscribirme
+     IDEA: ticket de pago — eliges plan, eliges plazo, pagas
+     PICTURE: el selector de plan y los 3 botones de pago son la pieza central
+     COLOUR/TYPE: marca Profe Luis — negro, neón #BDFF00, blanco; Bebas Neue + DM Sans
+     LAYOUT: una columna móvil de 480px */
+  :root{color-scheme:light;--bg:#f6f6f3;--card:#ffffff;--line:#e2e2dc;--txt:#0d0814;--mut:#5f5f6b;--neon:#BDFF00;--acc:#3f6b00}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  body{background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;padding:22px 18px 48px}
+  .tag{display:inline-block;background:var(--neon);color:#000;font-weight:700;font-size:13px;padding:5px 10px;border-radius:6px;letter-spacing:.3px}
+  h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:48px;line-height:.95;margin:14px 0 8px;letter-spacing:.5px}
+  h1 span{background:var(--neon);padding:0 6px;border-radius:6px}
+  .sub{color:var(--mut);font-size:16px}
+  h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:28px;letter-spacing:.5px;margin:26px 0 12px}
+  .pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pkb{background:var(--card);border:1.5px solid var(--line);color:var(--txt);border-radius:14px;padding:16px 8px;font:inherit;cursor:pointer;text-align:center}
+  .pkb b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:38px;line-height:1}
+  .pkb i{font-style:normal;font-size:13px;color:var(--mut)}
+  .pkb.on{background:var(--neon);color:#000;border-color:var(--neon)}
+  .pkb.on i{color:#222}
+  .pkb{box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .pkb:focus-visible,.pay:focus-visible,.btn:focus-visible{outline:3px solid #0d0814;outline-offset:2px}
+  .pay{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;text-decoration:none;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .pay.rec{border:2px solid #8fc400;background:#fbffef}
+  .ico{font-size:26px;width:46px;height:46px;display:grid;place-items:center;background:#f0f0ea;border-radius:12px;flex:none}
+  .pay .t{flex:1}
+  .pay .t b{display:block;font-size:18px}
+  .pay .t i{font-style:normal;color:var(--mut);font-size:14px}
+  .pay .m{text-align:right;white-space:nowrap}
+  .pay .m b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:28px;color:var(--acc);line-height:1}
+  .pay .m small{font-size:12px;color:var(--mut)}
+  .badge{background:var(--neon);color:#000;font-size:11px;font-weight:700;padding:3px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
+  .how{background:#f4ffd6;border:1px solid #c8e88a;border-radius:12px;padding:12px 14px;font-size:15px;margin:4px 0 18px}
+  .how strong{color:var(--acc)}
+  .tr{background:var(--card);border:2px solid #8fc400;border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .tr .head{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer}
+  .tr .head .t{flex:1}
+  .tr .head .t b{display:block;font-size:18px}
+  .tr .head .t i{font-style:normal;color:var(--mut);font-size:14px}
+  .arrow{color:var(--mut);transition:transform .2s;font-size:22px}
+  .tr.open .arrow{transform:rotate(90deg)}
+  .tr .body{display:none;padding:0 16px 16px}
+  .tr.open .body{display:block}
+  .row{background:#f7f7f2;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .row>div{flex:1}
+  .row .k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+  .row .v{font-size:18px;font-weight:700;word-break:break-all}
+  .copy{background:#0d0814;color:#fff;border:0;border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;flex:none;min-height:40px}
+  .copy.ok{background:var(--neon);color:#000}
+  .note{font-size:14px;color:var(--mut);margin:4px 0 10px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:18px;border-radius:12px;padding:16px;margin-top:10px}
+  .btn.wa{background:#25D366;color:#04210f}
+  .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:22px}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','681258031361374');fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Inscripcion Club Infoproductores',content_category:'pagos',currency:'MXN'});
+</script>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">INSCRIPCIONES ABIERTAS</span>
+  <h1>Club de los <span>Infoproductores</span></h1>
+  <p class="sub">Paga por transferencia o con tarjeta.</p>
+
+  <div class="pk" style="grid-template-columns:1fr;margin-top:22px"><div class="pkb on" data-pk="50000" style="cursor:default"><b>$50,000</b><i>Inversión</i></div></div>
+
+  <h2>Elige cómo pagar</h2>
+  <div class="tr open" id="tr">
+    <button class="head" aria-expanded="true">
+      <span class="ico">🏦</span>
+      <span class="t"><b>Transferencia<span class="badge">SIN COMISIÓN</span></b><i>Desde la app de tu banco</i></span>
+      <span class="arrow">›</span>
+    </button>
+    <div class="body">
+      <div class="row"><div><div class="k">Banco</div><div class="v">Banco Azteca</div></div></div>
+      <div class="row"><div><div class="k">Beneficiario</div><div class="v">Luis Alberto Valencia Ureña</div></div></div>
+      <p class="note">Si tu banco no te deja escribir la Ñ, escribe <b>Urena</b>.</p>
+      <div class="row"><div><div class="k">CLABE</div><div class="v" id="clabe">1278 8800 1200 0447 08</div></div><button class="copy" data-c="clabe">Copiar</button></div>
+      <div class="row"><div><div class="k">O a la tarjeta de débito</div><div class="v" id="tarjeta">4027 6650 0195 3448</div></div><button class="copy" data-c="tarjeta">Copiar</button></div>
+      <div class="row"><div><div class="k">Monto a transferir</div><div class="v" id="monto"></div></div><button class="copy" data-c="monto">Copiar</button></div>
+      <p class="note">En "concepto" escribe tu nombre completo.</p>
+    </div>
+  </div>
+  <div id="pays"></div>
+
+  <div class="how" id="how"><strong>¿A meses?</strong> Usa tarjeta de crédito: escribe tu tarjeta y elige el plazo en la opción <b>"Pagar en cuotas"</b>, el mismo plazo del botón que tocaste.</div>
+
+  <a class="btn wa" data-wa="pago" target="_blank" rel="noopener">Ya pagué · Enviar comprobante</a>
+  <p class="foot">Pagos con tarjeta procesados de forma segura por Stripe.</p>
+</div>
+
+<script>
+{
+/* ====== EDITA SOLO ESTO ====== */
+const WHATSAPP = "522283446939";
+const PLANES = {
+  "50000": [
+    {k:"contado", ico:"💳", t:"Pago de contado", i:"Débito o crédito", total:52182.63, n:1, url:"https://buy.stripe.com/dRm8wO4RwdoN0WvdE8gUM0k"},
+    {k:"3md", ico:"📆", t:"3 meses diferidos", i:"Solo tarjeta de crédito", total:55544.61, n:3, url:"https://buy.stripe.com/fZu5kC97M4ShdJh57CgUM0l", rec:true},
+    {k:"6md", ico:"🗓️", t:"6 meses diferidos", i:"Solo tarjeta de crédito", total:57393.46, n:6, url:"https://buy.stripe.com/aFa3cucjYgAZax52ZugUM0m"},
+    {k:"9md", ico:"🗓️", t:"9 meses diferidos", i:"Solo tarjeta de crédito", total:59369.63, n:9, url:"https://buy.stripe.com/6oU9ASfwafwV5cL7fKgUM0n"}
+  ]
+};
+/* ============================= */
+
+const fmt = n => "$" + n.toLocaleString("es-MX", {minimumFractionDigits:2, maximumFractionDigits:2});
+const px = (...a) => { try { if (window.fbq) fbq(...a); } catch (e) {} };
+let pk = "50000";
+
+function render() {
+  document.querySelectorAll(".pkb").forEach(b => b.classList.toggle("on", b.dataset.pk === pk));
+  document.getElementById("pays").innerHTML = PLANES[pk].map(p => `
+    <a class="pay${p.rec ? " rec" : ""}" href="${p.url}" target="_blank" rel="noopener" data-k="${p.k}" data-v="${p.total}">
+      <span class="ico">${p.ico}</span>
+      <span class="t"><b>${p.t}${p.rec ? '<span class="badge">POPULAR</span>' : ""}</b><i>${p.i}</i></span>
+      <span class="m"><b>${p.n > 1 ? fmt(p.total / p.n) : fmt(p.total)}</b><small>${p.n > 1 ? "al mes · total " + fmt(p.total) : "un solo pago"}</small></span>
+    </a>`).join("");
+  document.getElementById("monto").textContent = fmt(Number(pk)) + " MXN";
+  document.getElementById("monto").dataset.raw = pk;
+  document.getElementById("how").style.display = PLANES[pk].some(p => p.n > 1) ? "" : "none";
+  document.querySelectorAll(".pay").forEach(a => a.addEventListener("click", () =>
+    px("track", "InitiateCheckout", {content_name:"Inscripcion Club Infoproductores", plan:pk, opcion:a.dataset.k, value:Number(a.dataset.v), currency:"MXN"})));
+  document.querySelectorAll("[data-wa]").forEach(el => {
+    const msg = `Hola Profe Luis, ya pagué el Club de los Infoproductores (plan de $${Number(pk).toLocaleString("es-MX")}). Te envío mi comprobante. Mi nombre completo es: `;
+    el.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  });
+}
+document.querySelectorAll(".pkb").forEach(b => b.addEventListener("click", () => { pk = b.dataset.pk; render(); px("trackCustom", "EligePlan", {plan:pk}); }));
+document.querySelectorAll("[data-wa]").forEach(a => a.addEventListener("click", () => px("trackCustom", "EnviaComprobante", {plan:pk})));
+document.querySelector("#tr .head").addEventListener("click", () => {
+  const t = document.getElementById("tr"), o = t.classList.toggle("open");
+  t.querySelector(".head").setAttribute("aria-expanded", o);
+  if (o) px("trackCustom", "EligeFormaPago", {metodo:"transferencia", plan:pk});
+});
+document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+  const el = document.getElementById(b.dataset.c);
+  const txt = (el.dataset.raw || el.textContent).replace(/\s/g, "");
+  try { await navigator.clipboard.writeText(txt); }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  b.textContent = "¡Copiado!"; b.classList.add("ok");
+  setTimeout(() => { b.textContent = "Copiar"; b.classList.remove("ok"); }, 1800);
+  px("trackCustom", "CopiaDatosPago", {metodo:"transferencia", dato:b.dataset.c, plan:pk});
+}));
+render();
+}
+</script>
+</body>
+</html>
