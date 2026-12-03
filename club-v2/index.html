@@ -39,7 +39,13 @@
   .pay .m b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:28px;color:var(--acc);line-height:1}
   .pay .m small{font-size:12px;color:var(--mut)}
   .badge{background:var(--neon);color:#000;font-size:11px;font-weight:700;padding:3px 7px;border-radius:5px;margin-left:6px;vertical-align:middle}
-  .how{background:#f4ffd6;border:1px solid #c8e88a;border-radius:12px;padding:12px 14px;font-size:15px;margin:4px 0 18px}
+  .how{background:#f4ffd6;border:1px solid #c8e88a;border-radius:12px;padding:12px 14px;font-size:15px;margin:4px 0 0}
+  #tc .body{padding:0 12px 14px}
+  #tc .pay{box-shadow:none;margin-bottom:10px;padding:14px 12px;gap:10px}
+  #tc .pay .ico{display:none}
+  #tc .pay .badge{display:table;margin:3px 0 3px}
+  #tc .pay .t b{font-size:17px}
+  .btn.wa{margin-top:18px}
   .how strong{color:var(--acc)}
   .tr{background:var(--card);border:2px solid #8fc400;border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
   .tr .head{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer}
@@ -76,8 +82,8 @@ fbq('track','ViewContent',{content_name:'Inscripcion Club Infoproductores',conte
   <div class="pk" style="grid-template-columns:1fr;margin-top:22px"><div class="pkb on" data-pk="50000" style="cursor:default"><b>$50,000</b><i>Inversión</i></div></div>
 
   <h2>Elige cómo pagar</h2>
-  <div class="tr open" id="tr">
-    <button class="head" aria-expanded="true">
+  <div class="tr" id="tr">
+    <button class="head" aria-expanded="false">
       <span class="ico">🏦</span>
       <span class="t"><b>Transferencia<span class="badge">SIN COMISIÓN</span></b><i>Desde la app de tu banco</i></span>
       <span class="arrow">›</span>
@@ -92,9 +98,19 @@ fbq('track','ViewContent',{content_name:'Inscripcion Club Infoproductores',conte
       <p class="note">En "concepto" escribe tu nombre completo.</p>
     </div>
   </div>
-  <div id="pays"></div>
-
+  <div class="tr" id="tc">
+    <button class="head" aria-expanded="false">
+      <span class="ico">💳</span>
+      <span class="t"><b>Tarjeta de débito o crédito</b><i>Contado o a 3, 6 y 9 meses diferidos</i></span>
+      <span class="arrow">›</span>
+    </button>
+    <div class="body">
+      <div id="pays"></div>
   <div class="how" id="how"><strong>¿A meses?</strong> Usa tarjeta de crédito: escribe tu tarjeta y elige el plazo en la opción <b>"Pagar en cuotas"</b>, el mismo plazo del botón que tocaste.</div>
+    </div>
+  </div>
+
+
 
   <a class="btn wa" data-wa="pago" target="_blank" rel="noopener">Ya pagué · Enviar comprobante</a>
   <p class="foot">Pagos con tarjeta procesados de forma segura por Stripe.</p>
@@ -123,7 +139,7 @@ function render() {
   document.getElementById("pays").innerHTML = PLANES[pk].map(p => `
     <a class="pay${p.rec ? " rec" : ""}" href="${p.url}" target="_blank" rel="noopener" data-k="${p.k}" data-v="${p.total}">
       <span class="ico">${p.ico}</span>
-      <span class="t"><b>${p.t}${p.rec ? '<span class="badge">POPULAR</span>' : ""}</b><i>${p.i}</i></span>
+      <span class="t"><b>${p.t}</b>${p.rec ? '<span class="badge">POPULAR</span>' : ""}<i>${p.i}</i></span>
       <span class="m"><b>${p.n > 1 ? fmt(p.total / p.n) : fmt(p.total)}</b><small>${p.n > 1 ? "al mes · total " + fmt(p.total) : "un solo pago"}</small></span>
     </a>`).join("");
   document.getElementById("monto").textContent = fmt(Number(pk)) + " MXN";
@@ -138,11 +154,11 @@ function render() {
 }
 document.querySelectorAll(".pkb").forEach(b => b.addEventListener("click", () => { pk = b.dataset.pk; render(); px("trackCustom", "EligePlan", {plan:pk}); }));
 document.querySelectorAll("[data-wa]").forEach(a => a.addEventListener("click", () => px("trackCustom", "EnviaComprobante", {plan:pk})));
-document.querySelector("#tr .head").addEventListener("click", () => {
-  const t = document.getElementById("tr"), o = t.classList.toggle("open");
-  t.querySelector(".head").setAttribute("aria-expanded", o);
-  if (o) px("trackCustom", "EligeFormaPago", {metodo:"transferencia", plan:pk});
-});
+document.querySelectorAll(".tr .head").forEach(h => h.addEventListener("click", () => {
+  const card = h.parentElement, open = !card.classList.contains("open");
+  document.querySelectorAll(".tr").forEach(c => { c.classList.remove("open"); c.querySelector(".head").setAttribute("aria-expanded", "false"); });
+  if (open) { card.classList.add("open"); h.setAttribute("aria-expanded", "true"); px("trackCustom", "EligeFormaPago", {metodo: card.id === "tr" ? "transferencia" : "tarjeta", plan:pk}); }
+}));
 document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
   const el = document.getElementById(b.dataset.c);
   const txt = (el.dataset.raw || el.textContent).replace(/\s/g, "");
