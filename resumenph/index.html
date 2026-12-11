@@ -29,7 +29,7 @@ a{color:inherit}
 .grain{position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .screen{position:absolute;inset:0;display:none;overflow-x:hidden;width:100%}
 .screen.on{display:block}
-#gate{display:none;flex-direction:column;padding:84px 20px calc(24px + var(--safe-b));overflow-y:auto;-webkit-overflow-scrolling:touch}
+#gate{display:none;flex-direction:column;padding:24px 20px calc(24px + var(--safe-b));overflow-y:auto;-webkit-overflow-scrolling:touch}
 #gate.on{display:flex}
 .mark{position:absolute;top:20px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .mono{width:46px;height:46px;border-radius:14px;background:var(--dark);color:var(--neon);display:grid;place-items:center;font:400 22px 'Bebas Neue',sans-serif;letter-spacing:.5px}
@@ -254,7 +254,6 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 
 <section class="screen" id="gate" aria-labelledby="gt">
 <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
-<div class="mark"><span class="mono">PLV</span><span class="chip">Resumen de clase</span></div>
 <div class="gate-in">
 <span class="kicker">Análisis exclusivo</span>
 <h1 class="gate-title" id="gt"><span class="ln"><span>Acuerdo</span></span><span class="ln"><span>PH 2027</span></span><span class="ln"><span class="y">Analizado</span></span></h1>
