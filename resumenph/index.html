@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acuerdo PH 2027 · Resumen · Profe Luis Valencia</title>
+<meta name="description" content="Lo esencial del Acuerdo de Promoción Horizontal 2027, explicado por el Profe Luis Valencia.">
+<meta property="og:title" content="Acuerdo PH 2027 · Lo que tienes que saber">
+<meta property="og:description" content="Fechas, dinero, puntos, desempate, grupos y blindaje de tu Promoción Horizontal 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F6F5F0;--card:#fff;--ink:#0D0814;--soft:#4A4556;--line:#DDD9CE;--neon:#BDFF00;--blue:#0066FF;--dark:#0D0814;--sky:#7FB2FF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'DM Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:.95;margin:0;letter-spacing:.3px}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 14px}
+.dark .eyebrow{color:var(--neon)}
+section{position:relative;padding:110px 0}
+.dark{background:var(--dark);color:#F6F5F0}
+.dark p{color:#C9C6D3}
+h2{font-size:clamp(52px,11vw,112px)}
+h2 em{font-style:normal;color:var(--blue)}
+.dark h2 em{color:var(--neon)}
+.lead{font-size:clamp(18px,2.4vw,22px);color:var(--soft);max-width:640px;margin:18px 0 0}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:20;background:rgba(246,245,240,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:15px;min-height:40px}
+.brand svg{width:20px;height:20px}
+.tag{font-weight:700;font-size:12px;background:var(--dark);color:var(--neon);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--neon);transform-origin:0 50%;transform:scaleX(0)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero h1{font-size:clamp(78px,19vw,220px)}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l span{display:inline-block}
+.hero h1 .n{color:var(--blue)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+.b1{width:420px;height:420px;background:var(--neon);right:-120px;top:10%}
+.b2{width:360px;height:360px;background:var(--sky);left:-140px;bottom:-60px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:34px;max-width:560px}
+.count div{background:var(--dark);color:#F6F5F0;border-radius:16px;padding:12px 8px;text-align:center}
+.count b{display:block;font:400 clamp(36px,8vw,54px)/1 'Bebas Neue',sans-serif;color:var(--neon)}
+.count small{font-size:12px;font-weight:700;color:#C9C6D3}
+.countlab{margin-top:12px;font-weight:700;color:var(--soft);font-size:15px}
+.scroll{margin-top:40px;display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--soft);font-size:14px}
+.scroll i{width:22px;height:36px;border:2px solid var(--soft);border-radius:12px;position:relative}
+.scroll i::after{content:'';position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--soft);animation:sc 1.6s infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* marquee */
+.mq{background:var(--neon);color:var(--dark);overflow:hidden;white-space:nowrap;padding:14px 0;font:400 clamp(28px,5vw,44px)/1 'Bebas Neue',sans-serif}
+.mq .track{display:inline-flex;gap:40px;animation:mq 28s linear infinite}
+.mq span::after{content:'✦';margin-left:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* money */
+.money-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.mcard{border-radius:24px;padding:26px;background:#1A1424;border:1px solid #2E2639}
+.mcard .big{font-size:clamp(84px,16vw,150px);color:var(--neon)}
+.mcard.alt .big{color:var(--sky)}
+.mcard p{margin:6px 0 0}
+.calcbox{margin-top:16px;border-radius:24px;padding:26px;background:#F6F5F0;color:var(--ink)}
+.calcbox label{font-weight:700;display:block;margin-bottom:8px}
+.calcbox input[type=range]{width:100%;accent-color:var(--blue);height:34px}
+.calcbox .out{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin-top:6px}
+.calcbox .out .big{font-size:clamp(56px,11vw,88px);color:var(--blue)}
+.calcbox .out span{color:var(--soft);font-weight:500}
+.calcbox small{display:block;color:var(--soft);margin-top:8px}
+
+/* timeline */
+.tl{position:relative;margin-top:50px;padding-left:34px}
+.tl::before{content:'';position:absolute;left:10px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.tl .fill{position:absolute;left:10px;top:6px;width:3px;height:calc(100% - 12px);background:var(--blue);border-radius:3px;transform-origin:50% 0;transform:scaleY(0)}
+.ev{position:relative;padding:0 0 34px}
+.ev::before{content:'';position:absolute;left:-30px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.ev.hot::before{background:var(--neon);border-color:var(--dark);width:19px;height:19px;left:-32px;top:6px}
+.ev .d{font:400 clamp(34px,6vw,52px)/1 'Bebas Neue',sans-serif}
+.ev.hot .d{color:var(--blue)}
+.ev p{margin:4px 0 0;color:var(--soft)}
+.ev .pill{display:inline-block;margin-left:8px;vertical-align:middle;font:700 12px 'DM Sans',sans-serif;background:var(--dark);color:var(--neon);padding:4px 9px;border-radius:999px}
+
+/* factors */
+.stack{display:flex;height:84px;border-radius:20px;overflow:hidden;margin-top:44px;background:#E4E1D7}
+.stack div{display:flex;align-items:center;justify-content:center;font:400 30px 'Bebas Neue',sans-serif;color:var(--dark);background:var(--sky);border-right:2px solid var(--bg);transform-origin:0 50%}
+.stack .ex{background:var(--neon)}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.legend div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.legend b{display:block;font:400 40px/1 'Bebas Neue',sans-serif}
+.legend .ex{border-color:var(--dark);background:var(--neon)}
+.legend small{font-weight:700;font-size:13px}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.extras div{border:2px dashed var(--blue);border-radius:16px;padding:14px;color:var(--soft);font-size:15px}
+.extras b{display:block;color:var(--blue);font:400 40px/1 'Bebas Neue',sans-serif}
+.ceiling{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ceiling .big{font-size:clamp(120px,26vw,230px);color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 26px;border-radius:999px;background:var(--neon);color:var(--dark);font:700 17px 'DM Sans',sans-serif;text-decoration:none;border:0}
+.btn.dk{background:var(--dark);color:var(--neon)}
+
+/* tiebreak */
+.rank{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:10px;counter-reset:r}
+.rank li{counter-increment:r;display:flex;align-items:center;gap:16px;background:#1A1424;border:1px solid #2E2639;border-radius:18px;padding:16px 20px;font-weight:700;font-size:19px}
+.rank li::before{content:counter(r);font:400 46px/1 'Bebas Neue',sans-serif;color:#8D879C;width:34px;text-align:center}
+.rank li:first-child{background:var(--neon);color:var(--dark);border-color:var(--neon);font-size:22px}
+.rank li:first-child::before{color:var(--dark)}
+
+/* groups */
+.gsel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+.gsel select{width:100%;font:16px 'DM Sans',sans-serif;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:54px}
+.gsel label{font-weight:700;display:block;margin-bottom:6px}
+.groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.g{border:2px solid var(--line);border-radius:18px;padding:16px 12px;background:var(--card);transition:transform .45s cubic-bezier(.2,.9,.3,1.3),background .3s,border-color .3s;font-size:14px;color:var(--soft)}
+.g b{display:block;font:400 44px/1 'Bebas Neue',sans-serif;color:var(--ink)}
+.g.on{background:var(--dark);border-color:var(--dark);color:#C9C6D3;transform:translateY(-10px) scale(1.04)}
+.g.on b{color:var(--neon)}
+.gout{margin-top:22px;font-size:19px;min-height:60px}
+.gout b{color:var(--blue)}
+
+/* checklist */
+.chk{display:grid;gap:12px;margin-top:40px}
+.item{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:border-color .3s,background .3s}
+.item .box{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--ink);display:grid;place-items:center;margin-top:2px;transition:background .25s}
+.item .box svg{width:18px;height:18px;stroke:var(--dark);stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .05s}
+.item[aria-pressed=true]{border-color:var(--dark)}
+.item[aria-pressed=true] .box{background:var(--neon)}
+.item[aria-pressed=true] .box svg{stroke-dashoffset:0}
+.item b{display:block;font-size:18px}
+.item span{color:var(--soft);font-size:15.5px}
+.meter{margin-top:18px;display:flex;align-items:center;gap:14px;font-weight:700}
+.meter .bar{flex:1;height:12px;border-radius:99px;background:#E4E1D7;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .5s}
+
+/* recurso */
+.rec{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin-top:36px;background:#1A1424;border:1px solid #2E2639;border-radius:24px;padding:26px}
+.rec .big{font-size:clamp(110px,22vw,180px);color:var(--neon)}
+.rec a{color:var(--neon);font-weight:700;word-break:break-all}
+
+/* close */
+.close{min-height:90svh;display:flex;align-items:center;text-align:left;overflow:hidden}
+.close h2{font-size:clamp(64px,15vw,170px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+footer{padding:30px 0 50px;color:var(--soft);font-size:14px}
+
+.rv{opacity:0;transform:translateY(40px)}
+.no-js .rv,.reduce .rv{opacity:1;transform:none}
+@media (max-width:700px){
+ section{padding:84px 0}
+ .money-grid,.gsel{grid-template-columns:1fr}
+ .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .groups{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .g{padding:10px 6px;font-size:0}
+ .g b{font-size:34px}
+ .extras{grid-template-columns:1fr}
+ .stack div{font-size:22px}
+ .rec{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('reduce')</script>
+
+<header class="top"><div class="in">
+<a class="brand" href="https://www.instagram.com/profeluisvalencia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#0D0814" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#0D0814"/></svg>@profeluisvalencia</a>
+<span class="tag">Acuerdo PH 2027</span></div><i class="prog" id="prog"></i></header>
+
+<section class="hero">
+<i class="blob b1"></i><i class="blob b2"></i>
+<div class="wrap" style="position:relative">
+<p class="eyebrow hx">Resumen de la clase · Promoción Horizontal</p>
+<h1><span class="l"><span>Acuerdo</span></span><span class="l"><span>PH <span class="n">2027</span></span></span></h1>
+<p class="lead hx">Todo lo que cambia tu sueldo, explicado en una sola página. Guárdala: la vas a consultar hasta el día del examen.</p>
+<div class="count hx" aria-live="polite"><div><b id="cd-d">0</b><small>días</small></div><div><b id="cd-h">0</b><small>horas</small></div><div><b id="cd-m">0</b><small>min</small></div><div><b id="cd-s">0</b><small>seg</small></div></div>
+<p class="countlab hx" id="cd-lab">para que abra el registro (3 de mayo)</p>
+<div class="scroll hx"><i></i>Desliza</div>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="track"><span>+2,235 maestros ya ganaron su promoción</span><span>El examen es lo que desempata</span><span>+35% a tu sueldo desde el nivel 1</span><span>+2,235 maestros ya ganaron su promoción</span><span>El examen es lo que desempata</span><span>+35% a tu sueldo desde el nivel 1</span></div></div>
+
+<section class="dark" id="dinero">
+<div class="wrap">
+<p class="eyebrow rv">01 · Lo que te estás jugando</p>
+<h2 class="rv">Esto es <em>dinero</em> real</h2>
+<div class="money-grid">
+<div class="mcard rv"><div class="big"><span class="num" data-to="35">0</span>%</div><p><b style="color:#fff">Nivel 1.</b> Sobre tu sueldo tabular. Y sube por niveles: son 8, cada 4 años, hasta llegar a <b style="color:#fff">205%</b>.</p></div>
+<div class="mcard alt rv"><div class="big"><span class="num" data-to="41">0</span>%</div><p><b style="color:#fff">Alta marginación (Art. 36).</b> En zonas de alta marginación el nivel 1 es de 41%, y el nivel 8 llega a <b style="color:#fff">247%</b>.</p></div>
+</div>
+<div class="calcbox rv">
+<label for="sl">Mueve tu sueldo tabular mensual (concepto 07, Sueldos y salarios)</label>
+<input id="sl" type="range" min="8000" max="40000" step="500" value="15000">
+<div class="out"><div class="big" id="sl-m">+$5,250</div><span id="sl-t">al mes con tu sueldo de $15,000 · +$63,000 al año</span></div>
+<small>Repercute en tu aguinaldo, prima vacacional y seguridad social (Art. 33).</small>
+</div>
+</div>
+</section>
+
+<section id="fechas">
+<div class="wrap">
+<p class="eyebrow rv">02 · Calendario oficial (Anexo I)</p>
+<h2 class="rv">Las fechas que <em>no</em> se perdonan</h2>
+<div class="tl" id="tl"><i class="fill" id="tlfill"></i>
+<div class="ev rv" data-date="2027-02-19"><div class="d">19 de febrero</div><p>Salen las convocatorias.</p></div>
+<div class="ev rv" data-date="2027-04-26"><div class="d">26 abr – 2 may</div><p>Citas.</p></div>
+<div class="ev hot rv" data-date="2027-05-03"><div class="d">3 may – 3 jun</div><p>Registro. Lo que no subas aquí, no cuenta.</p></div>
+<div class="ev hot rv" data-date="2027-07-24"><div class="d">24 y 25 de julio</div><p>Examen. Los 30 puntos que lo deciden todo.</p></div>
+<div class="ev rv" data-date="2027-08-13"><div class="d">13 de agosto</div><p>Resultados.</p></div>
+<div class="ev rv" data-date="2027-09-27"><div class="d">27 de septiembre</div><p>Listado.</p></div>
+<div class="ev rv" data-date="2027-10-15"><div class="d">15 de octubre</div><p>Beneficiados. Con efectos desde el 1 de septiembre.</p></div>
+</div>
+</div>
+</section>
+
+<section id="puntos" style="background:#fff">
+<div class="wrap">
+<p class="eyebrow rv">03 · Cómo te califican</p>
+<h2 class="rv">100 puntos. <em>30</em> se deciden en el examen</h2>
+<div class="stack rv" id="stack"><div style="flex:15">15</div><div style="flex:35">35</div><div style="flex:20">20</div><div class="ex" style="flex:30">30</div></div>
+<div class="legend">
+<div class="rv"><b>15</b><small>Formación</small></div>
+<div class="rv"><b>35</b><small>Antigüedad</small></div>
+<div class="rv"><b>20</b><small>Cursos</small></div>
+<div class="ex rv"><b>30</b><small>Examen</small></div>
+</div>
+<p class="lead rv">Formación, antigüedad y cursos ya los traes. El examen es lo único que todavía puedes mover a lo grande.</p>
+<p class="eyebrow rv" style="margin-top:44px">Los puntos extra que casi nadie suma bien</p>
+<div class="extras">
+<div class="rv"><b>+5</b>Si no tienes ningún incentivo previo (Carrera Magisterial, Promoción en la Función, PH anterior o KW).</div>
+<div class="rv"><b>+1</b>Constancia de alfabetización del INEA.</div>
+<div class="rv"><b>+1</b>Reconocimiento a la práctica educativa.</div>
+</div>
+<div class="ceiling rv"><div class="big"><span class="num" data-to="107">0</span></div><div><p class="lead" style="margin:0">es el techo real de puntos.</p><a class="btn dk" href="/calculadoraph?o=resumen" style="margin-top:14px">Calcula tus puntos exactos →</a></div></div>
+</div>
+</section>
+
+<section class="dark" id="desempate">
+<div class="wrap">
+<p class="eyebrow rv">04 · Si empatas</p>
+<h2 class="rv">Gana quien sacó <em>más en el examen</em></h2>
+<p class="lead rv">Así se revisa el empate, en este orden:</p>
+<ol class="rank">
+<li>Examen</li>
+<li>Áreas del examen</li>
+<li>Antigüedad</li>
+<li>Cursos</li>
+<li>Grado académico</li>
+<li>Subáreas</li>
+</ol>
+</div>
+</section>
+
+<section id="grupos">
+<div class="wrap">
+<p class="eyebrow rv">05 · Contra quién compites (Art. 41)</p>
+<h2 class="rv">No compites contra <em>todo México</em></h2>
+<p class="lead rv">Compites dentro de tu estado y de tu grupo de dictaminación. La lista se paga de arriba hacia abajo hasta que se acaba el presupuesto.</p>
+<div class="gsel rv">
+<div><label for="gf">Tu función</label><select id="gf"><option value="">Elige</option><option>Docente</option><option>Técnico docente</option><option>ATP</option><option>Dirección</option><option>Supervisión</option></select></div>
+<div><label for="gn">Tu nivel</label><select id="gn"><option value="">Elige</option></select></div>
+</div>
+<div class="groups rv" id="groups"><div class="g" data-g="1"><b>G1</b>Inicial y preescolar</div><div class="g" data-g="2"><b>G2</b>Primaria y más</div><div class="g" data-g="3"><b>G3</b>Secundarias</div><div class="g" data-g="4"><b>G4</b>Funciones · básica</div><div class="g" data-g="5"><b>G5</b>Funciones · secundaria</div></div>
+<p class="gout" id="gout">Elige tu función y tu nivel para ver tu grupo.</p>
+</div>
+</section>
+
+<section id="blindaje" style="background:#fff">
+<div class="wrap">
+<p class="eyebrow rv">06 · Blindaje</p>
+<h2 class="rv">Que nada te <em>tumbe</em> el expediente</h2>
+<p class="lead rv">Palomea lo que ya tienes. Se queda guardado en tu celular.</p>
+<div class="chk" id="chk">
+<button class="item rv" data-k="nom" aria-pressed="false"><i class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><div><b>Mínimo 2 años con nombramiento definitivo</b><span>Es la puerta de entrada al proceso.</span></div></button>
+<button class="item rv" data-k="edo" aria-pressed="false"><i class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><div><b>Requisitos de tu estado (Art. 40)</b><span>Cada entidad puede pedir los suyos. Revísalos en tu convocatoria del 19 de febrero.</span></div></button>
+<button class="item rv" data-k="ali" aria-pressed="false"><i class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><div><b>No aparecer como deudor alimentario moroso</b><span>Art. 40 y Anexo II, base séptima.</span></div></button>
+<button class="item rv" data-k="rnoa" aria-pressed="false"><i class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><div><b>Certificado RNOA</b><span>No viene en el Acuerdo: lo pide la Ley General de los Derechos de Niñas, Niños y Adolescentes (Art. 135 Quinquies). No lo dejes al final.</span></div></button>
+<button class="item rv" data-k="cur" aria-pressed="false"><i class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><div><b>Cursos válidos subidos al registro</b><span>Del catálogo oficial, de mínimo 20 horas, con menos de 3 años y sin repetir.</span></div></button>
+</div>
+<div class="meter rv"><span id="mt-t">0 de 5</span><div class="bar"><i id="mt"></i></div></div>
+</div>
+</section>
+
+<section class="dark" id="recurso">
+<div class="wrap">
+<p class="eyebrow rv">07 · Si algo sale mal</p>
+<h2 class="rv">Tienes derecho a <em>defenderte</em></h2>
+<div class="rec rv"><div class="big">15</div><div><p style="margin:0;font-size:20px;color:#fff"><b>días hábiles</b> para presentar tu recurso.</p><p>Al correo oficial: <a href="mailto:recurso.promocionhorizontal@sep.gob.mx">recurso.promocionhorizontal@sep.gob.mx</a></p></div></div>
+</div>
+</section>
+
+<section class="close">
+<i class="blob b1" style="top:auto;bottom:-120px"></i>
+<div class="wrap" style="position:relative">
+<p class="eyebrow rv">La conclusión</p>
+<h2 class="rv">El examen es lo <em>único</em> que te falta</h2>
+<p class="lead rv">Lo demás ya lo traes. Esos 30 puntos se preparan con método, y es justo el trabajo que hacemos en Estratega.</p>
+<div class="ctas rv"><a class="btn" href="/calculadoraph?o=resumen">Calcular mis puntos</a><a class="btn dk" href="https://www.instagram.com/profeluisvalencia/" target="_blank" rel="noopener">Sígueme en Instagram</a></div>
+</div>
+</section>
+<footer><div class="wrap">Profe Luis Valencia · Resumen del Acuerdo de Promoción Horizontal 2027 · Verifica siempre tu convocatoria estatal.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=document.body.classList.contains('reduce');
+const mx=x=>'$'+Math.round(x).toLocaleString('es-MX');
+
+/* countdown */
+const T=[[new Date('2027-05-03T00:00:00-06:00'),'para que abra el registro (3 de mayo)'],[new Date('2027-07-24T00:00:00-06:00'),'para el examen (24 de julio)'],[new Date('2027-08-13T00:00:00-06:00'),'para los resultados (13 de agosto)']];
+function tick(){const now=Date.now();const t=T.find(x=>x[0]>now);if(!t){$('cd-lab').textContent='El proceso 2027 ya pasó';return}let s=Math.floor((t[0]-now)/1000);$('cd-d').textContent=Math.floor(s/86400);s%=86400;$('cd-h').textContent=Math.floor(s/3600);s%=3600;$('cd-m').textContent=Math.floor(s/60);$('cd-s').textContent=s%60;$('cd-lab').textContent=t[1]}
+tick();setInterval(tick,1000);
+
+/* timeline states */
+document.querySelectorAll('.ev').forEach(e=>{if(new Date(e.dataset.date+'T23:59:59-06:00')<Date.now())e.style.opacity=.5});
+const next=[...document.querySelectorAll('.ev')].find(e=>new Date(e.dataset.date+'T23:59:59-06:00')>=Date.now());if(next)next.querySelector('.d').insertAdjacentHTML('beforeend','<span class="pill">Lo que sigue</span>');
+
+/* salary slider */
+function sal(){const v=+$('sl').value;$('sl-m').textContent='+'+mx(v*.35);$('sl-t').textContent=`al mes con tu sueldo de ${mx(v)} · +${mx(v*.35*12)} al año`}
+$('sl').addEventListener('input',sal);sal();
+
+/* groups */
+const NIV=[['Inicial',1,4],['Preescolar',1,4],['Primaria',2,4],['Indígena',2,4],['Especial',2,4],['Adultos',2,4],['Inglés',2,4],['Secundaria',3,5],['Telesecundaria',3,5],['Educación física',3,5]];
+const GT={1:'inicial y preescolar',2:'primaria, indígena, especial, adultos e inglés',3:'secundarias, telesecundaria, educación física y misiones',4:'ATP, dirección y supervisión de preescolar y primaria',5:'ATP, dirección y supervisión de secundaria'};
+$('gn').insertAdjacentHTML('beforeend',NIV.map(([n])=>`<option>${n}</option>`).join(''));
+function grp(){const f=$('gf').value,n=NIV.find(x=>x[0]===$('gn').value);document.querySelectorAll('.g').forEach(g=>g.classList.remove('on'));if(!f||!n){$('gout').textContent='Elige tu función y tu nivel para ver tu grupo.';return}const g=['ATP','Dirección','Supervisión'].includes(f)?n[2]:n[1];document.querySelector(`.g[data-g="${g}"]`).classList.add('on');$('gout').innerHTML=`Estás en el <b>Grupo ${g}</b>: compites contra ${GT[g]} de tu estado.`}
+['gf','gn'].forEach(id=>$(id).addEventListener('change',grp));
+
+/* checklist */
+let saved={};try{saved=JSON.parse(localStorage.getItem('resumenph27')||'{}')}catch(e){}
+const items=[...document.querySelectorAll('.item')];
+function meter(){const n=items.filter(i=>i.getAttribute('aria-pressed')==='true').length;$('mt').style.width=(n/items.length*100)+'%';$('mt-t').textContent=`${n} de ${items.length}`}
+items.forEach(i=>{if(saved[i.dataset.k])i.setAttribute('aria-pressed','true');i.addEventListener('click',()=>{const on=i.getAttribute('aria-pressed')!=='true';i.setAttribute('aria-pressed',String(on));saved[i.dataset.k]=on;try{localStorage.setItem('resumenph27',JSON.stringify(saved))}catch(e){}meter();if(on&&window.gsap&&!reduce)gsap.fromTo(i.querySelector('.box'),{scale:.6},{scale:1,duration:.5,ease:'back.out(3)'})})});meter();
+
+/* numbers */
+function countUp(el){const to=+el.dataset.to;if(!window.gsap||reduce){el.textContent=to;return}const o={v:0};gsap.to(o,{v:to,duration:1.6,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v)})}
+
+/* motion */
+if(!window.gsap||!window.ScrollTrigger||reduce){document.querySelectorAll('.rv,.hx').forEach(e=>{e.style.opacity=1;e.style.transform='none'});document.querySelectorAll('.num').forEach(countUp);$('tlfill').style.transform='scaleY(1)'}
+else{
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.3}});
+ gsap.set('.hx',{opacity:0,y:30});
+ gsap.timeline({defaults:{ease:'power4.out'}})
+  .from('.hero h1 .l > span',{yPercent:110,duration:1.1,stagger:.12})
+  .to('.hx',{opacity:1,y:0,duration:.8,stagger:.08},'-=.6')
+  .from('.count div',{scale:.6,opacity:0,duration:.6,stagger:.07,ease:'back.out(2)'},'-=.6');
+ gsap.to('.b1',{x:-60,y:80,duration:8,yoyo:true,repeat:-1,ease:'sine.inOut'});
+ gsap.to('.b2',{x:80,y:-40,duration:9,yoyo:true,repeat:-1,ease:'sine.inOut'});
+ gsap.to('.hero h1',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ ScrollTrigger.batch('.rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.09,ease:'power3.out',overwrite:true})});
+ document.querySelectorAll('.num').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>countUp(el)}));
+ gsap.to('#tlfill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 70%',end:'bottom 60%',scrub:.4}});
+ gsap.from('#stack div',{scaleX:0,duration:1,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:'#stack',start:'top 85%'}});
+ gsap.fromTo('#stack .ex',{filter:'brightness(1)'},{filter:'brightness(1.15)',duration:.8,yoyo:true,repeat:-1,ease:'sine.inOut'});
+ gsap.from('.rank li',{x:-60,opacity:0,duration:.7,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.rank',start:'top 80%'}});
+ gsap.from('.close h2',{scale:.85,opacity:0,duration:1.2,ease:'power4.out',scrollTrigger:{trigger:'.close',start:'top 70%'}});
+}
+}
+</script>
+</body>
+</html>
