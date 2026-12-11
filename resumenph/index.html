@@ -441,7 +441,7 @@ function wirePanes(){
 function chkMeter(){const n=Object.values(S.chk||{}).filter(Boolean).length,tot=5;if($('mt')){$('mt').style.width=(n/tot*100)+'%';$('mt-t').textContent=`${n} de ${tot}`}document.querySelectorAll('[data-live=chk]').forEach(e=>e.textContent=`${n}/${tot}`);if($('tmini'))$('tmini').style.width=(n/tot*100)+'%'}
 
 renderGrid();nextEv();buildDeck();chkMeter();tick();loadCfg(true);setInterval(()=>loadCfg(false),20000);
-if(S.id&&S.nombre){sync({visita:true});openBoard(true)}else show('gate');
+if(S.nombre)$('gname').value=S.nombre;if(S.wa)$('gwa').value=S.wa;show('gate');
 }
 </script>
 </body>
