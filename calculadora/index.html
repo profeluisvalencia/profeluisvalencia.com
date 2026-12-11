@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora PH 2027 · Profe Luis Valencia</title>
+<meta name="description" content="Calcula tu puntaje exacto de Promoción Horizontal 2027 con el Profe Luis Valencia.">
+<meta property="og:title" content="Calculadora PH 2027 · Profe Luis Valencia">
+<meta property="og:description" content="Calcula tu puntaje exacto de Promoción Horizontal 2027 en 2 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#F6F5F0;--card:#FFFFFF;--ink:#0D0814;--soft:#4A4556;--line:#DDD9CE;--neon:#BDFF00;--blue:#0066FF;--dark:#0D0814}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;line-height:1.02;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#FFFFFF;color:var(--ink);padding:8px 16px;border-bottom:1px solid var(--line)}
+.top .in{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none;font:700 16px 'DM Sans',sans-serif;min-height:40px}
+.brand svg{width:22px;height:22px;flex:none}
+.top .tag{font:700 12px 'DM Sans',sans-serif;background:var(--dark);color:var(--neon);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.prog{height:6px;background:#E4E1D7}
+.prog i{display:block;height:100%;width:0;background:var(--neon);transition:width .35s}
+</style>
+<div class="top"><div class="in"><a class="brand" href="https://www.instagram.com/profeluisvalencia/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#0D0814" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#0D0814"/></svg>@profeluisvalencia</a><span class="tag">Calculadora PH 2027</span></div></div>
+<div class="prog"><i id="bar"></i></div>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:16px 18px 40px}
+.step{display:none;animation:in .35s ease-out}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:14px;font-weight:700;color:var(--blue);margin:0 0 6px}
+.step h1{font-size:clamp(40px,9vw,54px);margin-bottom:10px}
+.step h1 b{color:var(--blue);font-weight:400}
+.lead{color:var(--soft);margin:0 0 18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+label,.lab{display:block;font-weight:700;margin-bottom:8px}
+input[type=text],input[type=tel],input[type=number],select{width:100%;font:16px 'DM Sans',sans-serif;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:50px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.field{margin-bottom:14px}
+.hint{font-size:13.5px;color:var(--soft);margin-top:6px}
+.err{font-size:14px;color:#D64545;margin-top:6px;display:none}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:600 16px 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+.opt em{font-style:normal;font-weight:700;color:var(--blue);flex:none}
+.opt[aria-pressed=true]{background:var(--neon);border-color:#0D0814;color:#0D0814}
+.opt[aria-pressed=true] em{color:#0D0814}
+.opt[aria-pressed=true]::after{content:'✓';font-weight:700;margin-left:6px}
+.stepper{display:flex;gap:8px}
+.stepper button{width:56px;flex:none;min-height:56px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font:700 24px 'DM Sans',sans-serif;cursor:pointer}
+.stepper input{text-align:center;font:400 34px 'Bebas Neue',sans-serif;min-height:56px}
+.live{display:flex;justify-content:space-between;align-items:baseline;background:var(--dark);color:#F6F5F0;border-radius:16px;padding:14px 18px;margin-top:12px}
+.live .big{font-size:44px;color:var(--neon)}
+.nav{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;min-height:56px;border:0;border-radius:999px;background:var(--neon);color:var(--dark);font:700 17px 'DM Sans',sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0 22px}
+.btn.ghost{flex:0 0 auto;background:transparent;color:var(--ink);border:2px solid var(--line)}
+</style>
+<main>
+
+<section class="step" data-s="0" aria-labelledby="h0">
+<p class="eyebrow">Promoción Horizontal 2027</p>
+<h1 id="h0">Calcula tu puntaje <b>exacto</b> en 2 minutos</h1>
+<div class="card">
+<div class="field"><label for="nom">Tu nombre</label><input id="nom" type="text" autocomplete="given-name" placeholder="Ej. Maestra Laura"><div class="err" id="e-nom">Escribe tu nombre.</div></div>
+<div class="field"><label for="wa">Tu WhatsApp (10 dígitos)</label><input id="wa" type="tel" inputmode="numeric" autocomplete="tel" placeholder="228 000 0000" maxlength="14"><div class="err" id="e-wa">Escribe un WhatsApp de 10 dígitos.</div><div class="hint">Ahí te mando tu resultado.</div></div>
+<div class="field"><label for="edo">Estado donde trabajas</label><select id="edo"></select><div class="err" id="e-edo">Elige tu estado.</div></div>
+<div class="field"><label for="o-func">Tu función</label><select id="o-func"></select><div class="err" id="e-fun">Elige tu función.</div></div>
+<div class="field"><label for="o-niv">Tu nivel o servicio</label><select id="o-niv"></select><div class="err" id="e-niv">Elige tu nivel.</div></div>
+</div>
+<div class="nav"><button class="btn" data-go="1">Empezar mi cálculo</button></div>
+</section>
+
+<section class="step" data-s="1" aria-labelledby="h1">
+<p class="eyebrow">Pregunta 1 de 5 · Formación profesional · máximo 15</p>
+<h1 id="h1">¿Cuál es tu grado más alto?</h1>
+<p class="lead">Con título o cédula. Solo cuenta el más alto: licenciatura y maestría suman 10, no 15.</p>
+<div class="opts" data-key="grado">
+<button class="opt" data-v="5" aria-pressed="false">Licenciatura <em>5 pts</em></button>
+<button class="opt" data-v="5.0" aria-pressed="false">Normal básica <em>5 pts</em></button>
+<button class="opt" data-v="8" aria-pressed="false">Especialidad <em>8 pts</em></button>
+<button class="opt" data-v="10" aria-pressed="false">Maestría <em>10 pts</em></button>
+<button class="opt" data-v="15" aria-pressed="false">Doctorado <em>15 pts</em></button>
+</div>
+<div class="nav"><button class="btn ghost" data-go="0">Atrás</button><button class="btn" data-go="2">Siguiente</button></div>
+</section>
+
+<section class="step" data-s="2" aria-labelledby="h2">
+<p class="eyebrow">Pregunta 2 de 5 · Antigüedad · máximo 35</p>
+<h1 id="h2">¿Cuántos años de servicio tienes?</h1>
+<p class="lead">Suma todas tus constancias en educación básica pública: docencia, técnico docente, ATP, dirección y supervisión.</p>
+<div class="stepper"><button type="button" data-step="anios:-1" aria-label="Restar un año">−</button><input id="anios" type="number" inputmode="numeric" min="0" max="50" value="10" aria-label="Años de servicio"><button type="button" data-step="anios:1" aria-label="Sumar un año">+</button></div>
+<div class="live"><span>Tu antigüedad vale</span><span class="big" id="l-an">0</span></div>
+<div class="err" id="e-an">El Acuerdo pide mínimo 2 años con nombramiento definitivo para participar.</div>
+<div class="nav"><button class="btn ghost" data-go="1">Atrás</button><button class="btn" data-go="3">Siguiente</button></div>
+</section>
+
+<section class="step" data-s="3" aria-labelledby="h3">
+<p class="eyebrow">Pregunta 3 de 5 · Cursos · máximo 20</p>
+<h1 id="h3">¿Cuántas horas de cursos válidas ya tienes?</h1>
+<p class="lead">Solo cuentan cursos del catálogo oficial, de mínimo 20 horas, en el Repositorio Digital, con menos de 3 años y sin repetir.</p>
+<div class="stepper"><button type="button" data-step="horas:-10" aria-label="Restar 10 horas">−</button><input id="horas" type="number" inputmode="numeric" min="0" max="2000" value="40" aria-label="Horas de cursos"><button type="button" data-step="horas:10" aria-label="Sumar 10 horas">+</button></div>
+<div class="live"><span>Tus cursos valen</span><span class="big" id="l-cu">0</span></div>
+<div class="nav"><button class="btn ghost" data-go="2">Atrás</button><button class="btn" data-go="4">Siguiente</button></div>
+</section>
+
+<section class="step" data-s="4" aria-labelledby="h4">
+<p class="eyebrow">Pregunta 4 de 5 · Puntos extra · hasta 7</p>
+<h1 id="h4">Los puntos que casi nadie suma bien</h1>
+<p class="lead">Elige todo lo que tengas.</p>
+<div class="card"><span class="lab">¿Tienes algún incentivo? Carrera Magisterial, Promoción en la Función, PH anterior o KW</span>
+<div class="opts" data-key="inc"><button class="opt" data-v="0" aria-pressed="false">No tengo ninguno <em>+5</em></button><button class="opt" data-v="1" aria-pressed="false">Sí tengo <em>+0</em></button></div></div>
+<div class="card"><span class="lab">¿Tienes constancia de alfabetización del INEA?</span>
+<div class="opts" data-key="inea"><button class="opt" data-v="1" aria-pressed="false">Sí <em>+1</em></button><button class="opt" data-v="0" aria-pressed="false">No <em>+0</em></button></div></div>
+<div class="card"><span class="lab">¿Obtuviste el reconocimiento a la práctica educativa?</span>
+<div class="opts" data-key="rec"><button class="opt" data-v="1" aria-pressed="false">Sí <em>+1</em></button><button class="opt" data-v="0" aria-pressed="false">No <em>+0</em></button></div></div>
+<div class="nav"><button class="btn ghost" data-go="3">Atrás</button><button class="btn" data-go="5">Ver mi puntaje</button></div>
+</section>
+
+<style>
+.res{background:var(--dark);color:#F6F5F0;border-radius:22px;padding:22px;margin-bottom:14px}
+.res .k{font-size:14px;font-weight:700;color:var(--neon);margin:0}
+.res .big{font-size:clamp(90px,24vw,128px);color:#F6F5F0}
+.res .big small{font-size:.36em;color:#8D879C}
+.rows{display:grid;gap:10px;margin-top:8px}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:14.5px}
+.row .bar{height:12px;border-radius:99px;background:#2A2236;overflow:hidden}
+.row .bar i{display:block;height:100%;background:#7FB2FF;border-radius:99px;transition:width .6s}
+.row .bar.ex i{background:var(--neon)}
+.row.exr span,.row.exr b{color:var(--neon);font-weight:700}
+.row b{text-align:right}
+</style>
+<section class="step" data-s="5" aria-labelledby="h5">
+<p class="eyebrow" id="hola">Tu resultado</p>
+<h1 id="h5">Tu puntaje sin examen</h1>
+<div class="res" aria-live="polite"><p class="k">Formación + antigüedad + cursos + extras</p><div class="big"><span id="sin">0</span><small> / 77</small></div><div class="rows" id="rows1"></div></div>
+<p class="lead">Este número ya casi está fijo: tu formación ya la tienes y tu antigüedad no se acelera. Te faltan los <b>30 puntos del examen</b>, y esos todavía nadie los tiene.</p>
+<div class="nav"><button class="btn ghost" data-go="4">Atrás</button><button class="btn" data-go="6">Simular mi examen</button></div>
+</section>
+
+<style>
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tot>div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.tot>div:last-child{background:var(--neon);border-color:var(--neon);color:var(--dark)}
+.tot .big{font-size:52px}
+.tot small{display:block;font-size:13px;font-weight:700}
+</style>
+<section class="step" data-s="6" aria-labelledby="h6">
+<p class="eyebrow">Pregunta 5 de 5 · Examen · máximo 30</p>
+<h1 id="h6">Si hoy fuera el examen y sacaras los <b>30 puntos</b>…</h1>
+<p class="lead">El examen es lo único que todavía puedes mover a lo grande. Y en un empate gana quien sacó más en el examen, antes que la antigüedad (Anexo IV).</p>
+<div class="tot"><div><small>Hoy, sin examen</small><div class="big" id="sin2">0</div></div><div><small>Con 30 en el examen llegarías a</small><div class="big" id="tot">0</div></div></div>
+<p class="lead" style="margin-top:16px">Esos 30 puntos te ponen dentro de la zona de posibilidades, pero se preparan con método. Ese es exactamente el trabajo que hacemos en Estratega.</p>
+<div class="nav"><button class="btn ghost" data-go="5">Atrás</button><button class="btn" data-go="7">Ver mi diagnóstico</button></div>
+</section>
+
+<style>
+.dx{display:grid;gap:12px}
+.dx .card{margin:0}
+.dx .card .big{font-size:46px;color:var(--blue)}
+.dx .card p{margin:4px 0 0;color:var(--soft)}
+.dx .card b{color:var(--ink)}
+.dx .hot{background:var(--dark);border-color:var(--dark);color:#F6F5F0}
+.dx .hot .big{color:var(--neon)}
+.dx .hot p{color:#C9C6D3}
+.dx .hot b{color:#F6F5F0}
+.money{display:flex;gap:8px;margin-top:10px}
+.money input{flex:1}
+</style>
+<section class="step" data-s="7" aria-labelledby="h7">
+<p class="eyebrow">Tu diagnóstico</p>
+<h1 id="h7"><span id="nom2">Maestra</span>, esto es lo que te dicen tus números</h1>
+<div class="dx">
+<div class="card hot"><div class="big" id="d-tot">0</div><p><b>Tu total estimado de 107 posibles.</b> <span id="d-tot-t"></span></p></div>
+<div class="card"><div class="big" id="d-deb">—</div><p id="d-deb-t"></p></div>
+<div class="card"><div class="big" id="d-mov">0</div><p id="d-mov-t"></p></div>
+<div class="card"><div class="big" id="d-grupo">Grupo —</div><p id="d-grupo-t"></p></div>
+<div class="card"><div class="big" id="d-money">35%</div><p><b>Lo que te estás jugando.</b> Escribe tu sueldo tabular mensual y te digo cuánto es el nivel 1 de Promoción Horizontal (Art. 35). Lo encuentras en tu talón de pago, en el concepto 07, Sueldos y salarios.</p>
+<div class="money"><input id="sueldo" type="number" inputmode="numeric" placeholder="Ej. 15000" aria-label="Sueldo tabular mensual"></div></div>
+<a class="btn" id="wa-btn" href="#" style="width:100%">Recibir mi resultado por WhatsApp</a>
+<div class="nav"><button class="btn ghost" data-go="6">Atrás</button><button class="btn ghost" data-go="0" id="again">Calcular otra vez</button></div>
+</section>
+</main>
+<style>
+.wa{position:fixed;right:16px;bottom:16px;z-index:9;display:flex;align-items:center;gap:8px;background:#25D366;color:#0D0814;font:700 15px 'DM Sans',sans-serif;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(13,8,20,.25);min-height:52px}
+.wa svg{width:24px;height:24px}
+main{padding-bottom:96px}
+</style>
+<a class="wa" id="wa-float" href="#" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 24 24" fill="#0D0814" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Escríbeme</a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const EDOS=['Aguascalientes','Baja California','Baja California Sur','Campeche','Chiapas','Chihuahua','Ciudad de México','Coahuila','Colima','Durango','Estado de México','Guanajuato','Guerrero','Hidalgo','Jalisco','Michoacán','Morelos','Nayarit','Nuevo León','Oaxaca','Puebla','Querétaro','Quintana Roo','San Luis Potosí','Sinaloa','Sonora','Tabasco','Tamaulipas','Tlaxcala','Veracruz','Yucatán','Zacatecas'];
+const FUNC=['Docente','Técnico docente','ATP','Dirección','Supervisión'];
+const NIV=[['Inicial',1,4],['Preescolar',1,4],['Primaria',2,4],['Indígena',2,4],['Especial',2,4],['Adultos',2,4],['Inglés',2,4],['Secundaria',3,5],['Telesecundaria',3,5],['Educación física',3,5]];
+const GT={1:'Inicial y preescolar',2:'Primaria, indígena, especial, adultos e inglés',3:'Secundarias, telesecundaria, educación física y misiones',4:'ATP, dirección y supervisión de preescolar y primaria',5:'ATP, dirección y supervisión de secundaria'};
+$('edo').innerHTML='<option value="">Elige tu estado</option>'+EDOS.map(e=>`<option>${e}</option>`).join('');
+$('o-func').innerHTML='<option value="">Elige tu función</option>'+FUNC.map(t=>`<option>${t}</option>`).join('');
+$('o-niv').innerHTML='<option value="">Elige tu nivel</option>'+NIV.map(([t])=>`<option>${t}</option>`).join('');
+[['o-func','func_set'],['o-niv','niv_set']].forEach(([id,k])=>$(id).addEventListener('change',e=>{st[k]=e.target.value||undefined;render()}));
+const grupo=()=>{const n=NIV.find(x=>x[0]===st.niv_set);if(!n||!st.func_set)return 0;return ['ATP','Dirección','Supervisión'].includes(st.func_set)?n[2]:n[1]};
+const st={grado:5,inc:0,inea:0,rec:0,step:0};
+const tr=x=>Math.floor(x*100+1e-6)/100;
+const f2=x=>(Math.round(x*100)/100).toLocaleString('es-MX',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2});
+const mx=x=>Math.round(x).toLocaleString('es-MX');
+const antig=y=>y<2?0:y>=30?35:tr(10+(y-2)*25/28);
+const cursos=h=>h<20?0:h>=200?20:tr(5+(h-20)/12);
+function vals(){const a=Math.max(0,Math.floor(+$('anios').value||0)),h=Math.max(0,Math.floor(+$('horas').value||0));const an=antig(a),cu=cursos(h),ext=(st.inc?0:5)+(st.inea?1:0)+(st.rec?1:0),ex=30;const sin=tr(st.grado+an+cu+ext);return{a,h,an,cu,ext,ex,sin,tot:tr(sin+ex)}}
+function bars(v){return[['Formación',st.grado,15],['Antigüedad',v.an,35],['Cursos',v.cu,20],['Extras',v.ext,7],['Examen',v.ex,30,1]]}
+function rowsHTML(list){return list.map(([n,x,m,e])=>`<div class="row${e?' exr':''}"><span>${n}</span><div class="bar${e?' ex':''}"><i style="width:${Math.min(100,x/m*100)}%"></i></div><b>${f2(x)}/${m}</b></div>`).join('')}
+function render(){
+  const v=vals();
+  $('l-an').textContent=f2(v.an);$('l-cu').textContent=f2(v.cu);
+  $('e-an').style.display=v.a<2?'block':'none';
+  $('sin').textContent=f2(v.sin);$('sin2').textContent=f2(v.sin);$('tot').textContent=f2(v.tot);
+  $('rows1').innerHTML=rowsHTML(bars(v).slice(0,4));
+  const nom=$('nom').value.trim()||'Maestra, maestro';$('nom2').textContent=nom;$('hola').textContent=`${nom.split(' ')[0]}, tu resultado`;
+  $('d-tot').textContent=f2(v.tot);
+  $('d-tot-t').textContent=`Si sacas los 30 puntos del examen. Hoy ya traes ${f2(v.sin)}: lo que falta lo decides tú en el examen.`;
+  $('d-deb').textContent='Examen';
+  $('d-deb-t').innerHTML=`<b>Tu factor decisivo: 30 puntos.</b> Es el elemento que más puedes mover y el primero en el desempate.`;
+  $('d-mov').textContent='+30';
+  $('d-mov-t').innerHTML=`<b>Puntos que todavía están en juego para ti:</b> los 30 del examen del 24 y 25 de julio. Formación, antigüedad y cursos ya los traes. El examen es lo único que te falta y lo único que desempata.`;
+  const g=grupo();$('d-grupo').textContent=g?`Grupo ${g}`:'Grupo —';
+  $('d-grupo-t').innerHTML=g?`<b>Compites contra ${GT[g]}</b> de ${$('edo').value||'tu estado'}, no contra todo México (Art. 41). La lista se paga de arriba hacia abajo hasta que se acaba el presupuesto.`:'<b>Elige tu función al inicio</b> para ver tu grupo de dictaminación.';
+  const s=+$('sueldo').value||0;
+  $('d-money').textContent=s?`+$${mx(s*.35)}`:'35%';
+  if(s)$('d-money').nextElementSibling.innerHTML=`<b>Al mes, en el nivel 1 (Art. 35).</b> Son +$${mx(s*.35*12)} al año, y repercute en tu aguinaldo, prima vacacional y seguridad social (Art. 33).`;
+  save();
+}
+function syncOpts(){document.querySelectorAll('.opts').forEach(g=>g.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',String(st[g.dataset.key+'_set']!==undefined&&b.dataset.v===st[g.dataset.key+'_set']))))}
+function valid0(){let ok=true;const chk=(c,id)=>{$(id).style.display=c?'none':'block';ok=ok&&c};
+  chk($('nom').value.trim().length>1,'e-nom');chk($('wa').value.replace(/\D/g,'').length===10,'e-wa');chk(!!$('edo').value,'e-edo');chk(!!st.func_set,'e-fun');chk(!!st.niv_set,'e-niv');return ok}
+function go(n){if(!$('wa-float').dataset.off)$('wa-float').style.display=n===0?'none':'';
+  if(st.step===0&&n===1&&!valid0())return;
+  st.step=n;st.pmax=Math.max(st.pmax||0,n);if(n>0)sync();document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+  $('bar').style.width=(n/7*100)+'%';render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function save(){try{localStorage.setItem('calcph27b',JSON.stringify({st,nom:$('nom').value,wa:$('wa').value,edo:$('edo').value,a:$('anios').value,h:$('horas').value,s:$('sueldo').value}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('calcph27b')||'null');if(!d)return;Object.assign(st,d.st);$('nom').value=d.nom||'';$('wa').value=d.wa||'';$('edo').value=d.edo||'';$('anios').value=d.a||10;$('horas').value=d.h||40;$('sueldo').value=d.s||''}catch(e){}}
+document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const k=g.dataset.key;st[k+'_set']=b.dataset.v;if(!isNaN(parseFloat(b.dataset.v)))st[k]=parseFloat(b.dataset.v);syncOpts();render()}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{const[k,d]=b.dataset.step.split(':');const i=$(k);i.value=Math.max(0,(+i.value||0)+ +d);render()}));
+['anios','horas','sueldo','nom','edo'].forEach(id=>$(id).addEventListener('input',render));
+/* whalinks de FunnelChat (numero de la API) */
+const WALINK_RES='';
+const WALINK_DUDA='';
+const SB_URL='https://zdblpcgyqltjpibftgng.supabase.co',SB_KEY='sb_publishable_N2UlWlViNMgDPga2CvLIPw_hGM-2Vlh';
+const newId=()=>(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
+const qs=new URLSearchParams(location.search);const ORIGEN=(qs.get('o')||qs.get('utm_source')||'directo').slice(0,80);
+function sync(extra){
+  if(!st.id)st.id=newId();
+  const v=vals();const g=grupo();
+  const p={id:st.id,nombre:$('nom').value.trim(),whatsapp:$('wa').value.replace(/\D/g,''),estado:$('edo').value,funcion:st.func_set||'',nivel:st.niv_set||'',grupo:g?String(g):'',grado:String(st.grado),anios:String(v.a),horas:String(v.h),pts_formacion:String(st.grado),pts_antiguedad:String(v.an),pts_cursos:String(v.cu),pts_extras:String(v.ext),sin_examen:String(v.sin),total_con_examen:String(v.tot),sueldo_tabular:String(+$('sueldo').value||''),paso_max:st.pmax||0,completo:(st.pmax||0)>=7,origen:ORIGEN,...(extra||{})};
+  if(p.nombre.length<2||p.whatsapp.length!==10)return;
+  try{fetch(SB_URL+'/rest/v1/rpc/calc_ph27_guardar',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p})}).catch(()=>{})}catch(e){}
+}
+[['wa-btn',WALINK_RES,'clic_resultado_wa'],['wa-float',WALINK_DUDA,'clic_escribeme']].forEach(([id,link,flag])=>{const a=$(id);
+  if(!link){a.dataset.off='1';a.style.display='none';return}
+  a.href=link;a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>sync({[flag]:true}))});
+$('sueldo').addEventListener('change',()=>sync());
+$('again').addEventListener('click',()=>{st.id=newId();st.pmax=0;save()});
+load();$('o-func').value=st.func_set||'';$('o-niv').value=st.niv_set||'';st.step=0;syncOpts();go(0);
+}
+</script>
+</body>
+</html>
