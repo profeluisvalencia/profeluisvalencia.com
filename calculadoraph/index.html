@@ -266,7 +266,7 @@ function sync(extra){
   a.href=link;a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>sync({[flag]:true}))});
 $('sueldo').addEventListener('change',()=>sync());
 $('again').addEventListener('click',()=>{st.id=newId();st.pmax=0;save()});
-load();$('o-func').value=st.func_set||'';$('o-niv').value=st.niv_set||'';st.step=0;syncOpts();go(0);
+load();if(qs.get('n'))$('nom').value=qs.get('n').slice(0,120);if(qs.get('w'))$('wa').value=qs.get('w').replace(/\D/g,'').slice(0,10);if(qs.get('embed'))document.querySelector('.top').style.display='none';$('o-func').value=st.func_set||'';$('o-niv').value=st.niv_set||'';st.step=0;syncOpts();go(0);
 }
 </script>
 </body>
