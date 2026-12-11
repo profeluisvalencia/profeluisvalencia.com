@@ -249,8 +249,8 @@ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{const[k,d]=b.dataset.step.split(':');const i=$(k);i.value=Math.max(0,(+i.value||0)+ +d);render()}));
 ['anios','horas','sueldo','nom','edo'].forEach(id=>$(id).addEventListener('input',render));
 /* whalinks de FunnelChat (numero de la API) */
-const WALINK_RES='';
-const WALINK_DUDA='';
+const WALINK_RES='https://wha.link/NHOESc';
+const WALINK_DUDA='https://wha.link/tSN1Mf';
 const SB_URL='https://zdblpcgyqltjpibftgng.supabase.co',SB_KEY='sb_publishable_N2UlWlViNMgDPga2CvLIPw_hGM-2Vlh';
 const newId=()=>(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
 const qs=new URLSearchParams(location.search);const ORIGEN=(qs.get('o')||qs.get('utm_source')||'directo').slice(0,80);
