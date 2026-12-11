@@ -205,7 +205,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .calcpane{padding:62px 0 0!important;overflow:hidden!important}
 .calcpane iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
 .estr h2{font-size:clamp(60px,17vw,88px)}
-.estr .proof{display:flex;align-items:center;gap:12px;margin-top:20px}
+.estr .proof{margin-top:20px}.estr .proof p{margin-top:6px!important;font-size:17px}
 .estr .proof .big{color:var(--neon);font-size:clamp(76px,23vw,116px)}
 .estr ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
 .estr li{display:flex;gap:12px;background:#1A1424;border:1px solid #2E2639;border-radius:16px;padding:14px 16px;color:#F6F5F0;font-weight:500}
@@ -385,7 +385,7 @@ $('gform').addEventListener('submit',e=>{e.preventDefault();const n=$('gname').v
 
 const TILES=[
  {id:'dinero',n:'01',big:'+35%',h:'El dinero',p:'Cuánto ganas desde el nivel 1',cls:'dk'},
- {id:'fechas',n:'02',big:'',h:'Calendario',p:'Las fechas oficiales del proceso',cls:'blue',live:'days'},
+ {id:'fechas',n:'02',big:'',h:'Calendario',p:'Lo que sigue en el proceso',cls:'blue',live:'next'},
  {id:'puntos',n:'03',big:'107',h:'Tus puntos',p:'Cómo te califican',cls:'ne'},
  {id:'desempate',n:'04',big:'#1',h:'Desempate',p:'Quién gana si empatas',cls:''},
  {id:'grupos',n:'05',big:'G1–G5',h:'Tu grupo',p:'Contra quién compites',cls:'blue'},
@@ -398,7 +398,9 @@ function renderGrid(){$('grid').innerHTML=TILES.map(t=>`<button class="tile ${t.
 function openBoard(first){$('hi').textContent=`Hola, ${(S.nombre||'maestra').split(' ')[0]} 👋`;show('board');const ts=[...document.querySelectorAll('.tile')];ts.forEach(t=>t.classList.remove('in'));ts.forEach((t,i)=>setTimeout(()=>t.classList.add('in'),reduce?0:60*i+(first?120:0)));chkMeter();tick()}
 
 const T=[[new Date('2027-05-03T00:00:00-06:00'),'Abre el registro · 3 de mayo'],[new Date('2027-07-24T00:00:00-06:00'),'Examen · 24 de julio'],[new Date('2027-08-13T00:00:00-06:00'),'Resultados · 13 de agosto']];
-function tick(){const now=Date.now(),t=T.find(x=>x[0]>now);if(!t){$('cd-lab').textContent='Proceso 2027 concluido';return}let s=Math.floor((t[0]-now)/1000);const d=Math.floor(s/86400);$('cd-d').textContent=d+' días';s%=86400;$('cd-h').textContent=Math.floor(s/3600);s%=3600;$('cd-m').textContent=Math.floor(s/60);$('cd-s').textContent=s%60;$('cd-lab').textContent=t[1];document.querySelectorAll('[data-live=days]').forEach(e=>e.textContent=d+' días')}
+function tick(){const now=Date.now(),t=T.find(x=>x[0]>now);if(!t){$('cd-lab').textContent='Proceso 2027 concluido';return}let s=Math.floor((t[0]-now)/1000);const d=Math.floor(s/86400);$('cd-d').textContent=d+' días';s%=86400;$('cd-h').textContent=Math.floor(s/3600);s%=3600;$('cd-m').textContent=Math.floor(s/60);$('cd-s').textContent=s%60;$('cd-lab').textContent=t[1];}
+const EVN=[['2027-02-19','19 feb'],['2027-05-02','26 abr'],['2027-06-03','3 may'],['2027-07-25','24 jul'],['2027-08-13','13 ago'],['2027-09-27','27 sep'],['2027-10-15','15 oct']];
+function nextEv(){const e=EVN.find(x=>new Date(x[0]+'T23:59:59-06:00')>=Date.now());document.querySelectorAll('[data-live=next]').forEach(el=>el.textContent=e?e[1]:'Listo')}
 setInterval(tick,1000);
 
 let panes=[],cur=0;
@@ -440,7 +442,7 @@ function wirePanes(){
 }
 function chkMeter(){const n=Object.values(S.chk||{}).filter(Boolean).length,tot=5;if($('mt')){$('mt').style.width=(n/tot*100)+'%';$('mt-t').textContent=`${n} de ${tot}`}document.querySelectorAll('[data-live=chk]').forEach(e=>e.textContent=`${n}/${tot}`);if($('tmini'))$('tmini').style.width=(n/tot*100)+'%'}
 
-renderGrid();buildDeck();chkMeter();tick();loadCfg(true);setInterval(()=>loadCfg(false),20000);
+renderGrid();nextEv();buildDeck();chkMeter();tick();loadCfg(true);setInterval(()=>loadCfg(false),20000);
 if(S.id&&S.nombre){sync({visita:true});openBoard(true)}else show('gate');
 }
 </script>
