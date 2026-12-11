@@ -420,7 +420,7 @@ const TILES=[
  {id:'blindaje',n:'06',big:'0/5',h:'Blindaje',p:'Tu checklist del expediente',cls:'',live:'chk'},
  {id:'recurso',n:'07',big:'15 días',h:'Recurso',p:'Hábiles, para defenderte si algo sale mal',cls:'dk wide'},
  {id:'calculadora',n:'NUEVO',big:'Calcula',h:'Tus puntos exactos',p:'Con las tablas oficiales del Acuerdo 2027',cls:'ne wide',lock:'calculadora'},
- {id:'estratega',n:'🔥 PROGRAMA',big:'ESTRATEGA',h:'PH 2027',p:'Toca para ver el programa',cls:'estr',lock:'estratega'}];
+ {id:'estratega',n:'🔥 NUEVO',big:'ESTRATEGA',h:'PH 2027',p:'Toca para ver el programa',cls:'estr',lock:'estratega'}];
 function renderGrid(){$('grid').innerHTML=TILES.map(t=>`<button class="tile ${t.cls}${t.lock?' hidden':''}" data-open="${t.id}" ${t.lock?`data-lock="${t.lock}"`:''}>${t.lock?`<span class="badge">${t.n}</span>`:`<span class="n">${t.n}</span>`}<span class="arr" aria-hidden="true">→</span><div class="bb" ${t.live?`data-live="${t.live}"`:''}>${t.big}</div><div><h3>${t.h}</h3><p>${t.p}</p>${t.live==='chk'?'<div class="mini"><i id="tmini"></i></div>':''}</div></button>`).join('');
  $('grid').querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>openDeck(b.dataset.open,e)))}
 function openBoard(first){$('hi').textContent=`Hola, ${(S.nombre||'maestra').split(' ')[0]} 👋`;show('board');const ts=[...document.querySelectorAll('.tile')];ts.forEach(t=>t.classList.remove('in'));ts.forEach((t,i)=>setTimeout(()=>t.classList.add('in'),reduce?0:60*i+(first?120:0)));chkMeter();tick()}
