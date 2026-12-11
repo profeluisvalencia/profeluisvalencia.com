@@ -251,7 +251,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 #board .tile{justify-content:flex-end;gap:4px;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 #board .tile .ic{position:absolute;left:9px;top:9px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:rgba(255,255,255,.16)}
 #board .tile .badge{position:absolute;left:44px;top:13px;font-size:9.5px;padding:2px 7px}
-#board .tile h3{font:400 clamp(19px,3.3vh,26px)/.98 'Bebas Neue',sans-serif;letter-spacing:.3px;overflow-wrap:break-word}
+#board .tile h3{font:400 min(clamp(18px,3.3vh,26px),5.2vw)/.98 'Bebas Neue',sans-serif;letter-spacing:.2px;overflow-wrap:normal;hyphens:none}
 #board .tile p.st{display:block;margin:2px 0 0;font-weight:700;font-size:clamp(10.5px,1.5vh,12.5px);line-height:1.2}
 #board .c-blue{background:var(--blue);color:#fff}#board .c-blue .st{color:#DCE8FF}#board .c-blue .arr{background:rgba(255,255,255,.18);color:#fff}
 #board .c-dark{background:var(--dark);color:#F6F5F0}#board .c-dark .st{color:#A9A4B8}#board .c-dark .arr{background:#2A2236;color:#fff}#board .c-dark .ic{background:#2A2236}
