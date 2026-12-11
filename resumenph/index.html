@@ -259,6 +259,49 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 #board .c-green{background:var(--neon);color:var(--dark)}#board .c-green .st{color:#2A2236}#board .c-green .arr{background:var(--dark);color:var(--neon)}#board .c-green .ic{background:rgba(13,8,20,.1)}
 #board .tile.estr h3{color:var(--neon)}#board .tile.estr .st{color:#C9C6D3}#board .tile.estr .ic{background:#2A2236}
 #board .c-blue .mini{background:rgba(255,255,255,.25)}#board .c-blue .mini i{background:var(--neon)}
+
+.estr .ecd{margin-top:20px;background:#1A1424;border:1px solid #2E2639;border-radius:20px;padding:14px 16px}
+.estr .ecd small{display:block;color:#C9C6D3;font-weight:700;font-size:12.5px}
+.estr .ecd .u{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0;text-align:center}
+.estr .ecd .u b{display:block;font:400 38px/1 'Bebas Neue',sans-serif;color:var(--neon)}
+.estr .ecd .u span{font-size:11px;font-weight:700;color:#C9C6D3}
+.estr .price{display:flex;align-items:flex-end;gap:18px;margin-top:18px}
+.estr .price .lbl{display:block;font-size:12px;font-weight:700;color:#C9C6D3}
+.estr .price s{font:400 34px/1 'Bebas Neue',sans-serif;color:#8D879C}
+.estr .price b{font:400 clamp(64px,19vw,84px)/.9 'Bebas Neue',sans-serif;color:var(--neon)}
+.estr .price .mxn{font-weight:700;color:#C9C6D3;margin-left:6px}
+.estr .proof{margin-top:22px}.estr .proof .big{color:var(--neon);font-size:clamp(70px,21vw,104px)}.estr .proof p{margin:4px 0 0;font-weight:700;color:#fff}
+.estr .inc{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.estr .inc li{background:#1A1424;border:1px solid #2E2639;border-radius:14px;padding:12px 14px 12px 44px;position:relative;color:#C9C6D3;font-size:14px}
+.estr .inc li::before{content:'✓';position:absolute;left:12px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--neon);color:var(--dark);display:grid;place-items:center;font-weight:700;font-size:12px}
+.estr .inc b{display:block;color:#fff;font-size:15px}
+.estr .more{margin-top:8px}.estr .more summary{cursor:pointer;font-weight:700;color:var(--neon);padding:10px 0;list-style:none}.estr .more summary::-webkit-details-marker{display:none}
+.estr .bonh{font-size:clamp(40px,12vw,56px);margin:0}.estr .bonh em{font-style:normal;color:var(--neon)}
+.estr .bon{display:grid;gap:8px;margin-top:12px}
+.estr .bon div{background:#1A1424;border:1px solid #2E2639;border-radius:16px;padding:14px;color:#C9C6D3;font-size:14px}
+.estr .bon b{display:block;color:#fff;font-size:16px;margin:2px 0}
+.estr .bon span{font-size:11px;font-weight:700;color:var(--dark);background:var(--neon);padding:3px 8px;border-radius:999px}
+.estr .bon .gold{border:2px solid var(--neon);background:linear-gradient(135deg,#1A1424,#26301a)}
+.estr .tiny{font-size:12.5px;color:#A9A4B8;margin:10px 0 0}
+.estr .guar{margin-top:16px;border-radius:18px;padding:16px;background:var(--blue);color:#fff;font-size:15px}.estr .guar b{display:block;font:400 30px/1 'Bebas Neue',sans-serif;margin-bottom:4px}
+.estr .pay{display:grid;gap:8px;margin-top:12px}
+.estr .po{background:#1A1424;border:1px solid #2E2639;border-radius:18px;overflow:hidden}
+.estr .po.open{border-color:var(--neon)}
+.estr .ph{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;color:#fff;padding:14px 16px;cursor:pointer;font-size:22px}
+.estr .ph span{font-size:14px}.estr .ph b{display:block;font-size:16px}.estr .ph i{font-style:normal;color:#A9A4B8;font-size:13px}
+.estr .pb{display:none;padding:0 16px 16px}.estr .po.open .pb{display:block}
+.estr .plans{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.estr .pl{min-height:44px;border-radius:12px;border:2px solid #2E2639;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.estr .pl.on{background:var(--neon);border-color:var(--neon);color:var(--dark)}
+.estr .sched{margin:10px 0;display:grid;gap:4px}
+.estr .sched div{display:flex;justify-content:space-between;font-size:14px;color:#C9C6D3}.estr .sched div b{color:#fff}
+.estr .sched .hoy b{color:var(--neon)}
+.estr .row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #2E2639;padding:10px 0}
+.estr .row small{display:block;font-size:12px;color:#A9A4B8;font-weight:700}.estr .row b{color:#fff;font-size:15px}
+.estr .cp{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:0;background:#2A2236;color:var(--neon);font-weight:700;cursor:pointer}
+.estr .cp.ok{background:var(--neon);color:var(--dark)}
+.estr .wab,.estr .help{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#25D366;color:var(--dark);font-weight:700;text-decoration:none;margin-top:12px}
+.estr .help{background:transparent;border:2px solid #2E2639;color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.rank li,.tile{opacity:1!important;transform:none!important}.stack div{transform:none!important}}
 </style>
 </head>
@@ -383,17 +426,78 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <div class="pane calcpane" data-id="calculadora" data-t="Calculadora"><iframe title="Calculadora PH 2027"></iframe></div>
 
 <div class="pane dark estr" data-id="estratega" data-t="ESTRATEGA PH 2027">
-<p class="k rv">El programa</p>
+<p class="k rv">Preventa · Promoción Horizontal 2027</p>
 <h2 class="rv">ESTRATEGA <em>PH 2027</em></h2>
-<p class="lead rv">Los 30 puntos del examen se preparan con método. Este es el programa para hacerlo.</p>
-<div class="proof rv"><div class="big">+<span class="cnt" data-to="2235">0</span></div><p style="margin:0;font-weight:700;color:#fff">maestros ya ganaron su promoción con el Profe Luis</p></div>
-<ul class="rv">
-<li>Enfocado en el examen: el factor que más puedes mover y el primero en el desempate.</li>
-<li>Para docentes, directivos, ATP y supervisores con 2 años o más de servicio.</li>
-<li>En vivo con el Profe Luis Valencia.</li>
+<p class="lead rv">Deja de prepararte a ciegas. Entrena con método, mentores y una ruta clara hacia tu Promoción Horizontal 2027.</p>
+<div class="ecd rv"><small>La preventa termina en</small><div class="u"><div><b id="ed">0</b><span>días</span></div><div><b id="eh">0</b><span>hrs</span></div><div><b id="em">0</b><span>min</span></div><div><b id="es">0</b><span>seg</span></div></div><small>Inicio: miércoles 16 de diciembre, 7:30 pm (CDMX)</small></div>
+<div class="price rv"><div><span class="lbl">Precio 2027</span><s>$8,987</s></div><div><span class="lbl">Preventa</span><b>$6,987</b><span class="mxn">MXN</span></div></div>
+<a class="cta rv" href="#pago" data-scroll="pago">Quiero inscribirme</a>
+<div class="proof rv"><div class="big">+<span class="cnt" data-to="2235">0</span></div><p>maestros ya ganaron su promoción con el Profe Luis</p></div>
+
+<p class="k rv" style="margin-top:30px">Lo que incluye</p>
+<ul class="inc rv">
+<li><b>Mentores ESTRATEGA™ · 20 sesiones en vivo</b>Sesiones prácticas para trabajar contenidos, resolver situaciones y analizar tus dificultades.</li>
+<li><b>Clases magistrales del Profe Luis</b>Estrategias de comprensión, análisis y resolución de reactivos.</li>
+<li><b>Método ESCALA PH™</b>Seis componentes para organizar tu preparación con menos improvisación.</li>
+<li><b>Algoritmo de la Comprensión</b>Aprende a analizar reactivos, no solamente a contestarlos.</li>
+<li><b>Bóveda de Simuladores</b>Practica, equivócate, comprende por qué y vuelve a intentarlo.</li>
+<li><b>Plataforma de estudio personalizada</b>Tu ruta de la semana, tu avance y los temas recomendados para ti.</li>
 </ul>
-<div class="offer rv"><div class="bb">Oferta de la clase</div><p style="margin:6px 0 0">Los detalles se revelan en vivo.</p></div>
-<a class="cta rv" id="cta" href="#" target="_blank" rel="noopener">Quiero mi lugar en Estratega</a>
+<details class="more rv"><summary>Ver las 16 herramientas</summary><ul class="inc">
+<li><b>Programa ESTRATEGA PH 2027</b>Formación estructurada con ruta, método, mentores y seguimiento.</li>
+<li><b>Biblioteca de clases magistrales</b>Organizadas para consultarlas y repasarlas.</li>
+<li><b>GPS de la Promoción Horizontal</b>Identifica tus fortalezas, prioridades y tu mapa de preparación.</li>
+<li><b>Radar de Evolución</b>Observa tu desempeño y reconoce qué estás mejorando.</li>
+<li><b>Resúmenes del Profe Luis</b>Materiales de repaso con conceptos y criterios relevantes.</li>
+<li><b>Biblioteca y materiales de preparación</b>Recursos organizados para saber para qué usar cada uno.</li>
+<li><b>Grabaciones de las sesiones</b>Repasa las clases durante la vigencia del programa.</li>
+<li><b>Comunidad ESTRATEGA</b>Docentes con tu mismo objetivo.</li>
+<li><b>Línea Directa Estrategas</b>Atención por WhatsApp para tus dudas del entrenamiento.</li>
+<li><b>Actualizaciones ante cambios oficiales 2027</b>Si cambian las reglas, ajustamos el contenido sin costo adicional.</li>
+</ul></details>
+
+<p class="k rv" style="margin-top:30px">Si te inscribes en preventa</p>
+<h3 class="rv bonh">Bonos con valor de <em>$11,987</em> gratis</h3>
+<div class="bon rv">
+<div><span>Incluido</span><b>Profe Luis IA</b>Asistente para resolver dudas sobre los contenidos, cuando lo necesites.</div>
+<div><span>Valor $3,000</span><b>Examen de entrenamiento tipo USICAMM</b>Pon a prueba tu preparación antes de la evaluación.</div>
+<div><span>Valor $2,000</span><b>Taller ADN del Examen</b>Identifica tipos de reactivos, interpreta indicaciones y mejora tu descarte.</div>
+<div class="gold"><span>Valor $6,987</span><b>🎟️ Golden Ticket de preventa</b>Participas en la rifa de la devolución del 100% de tu inversión.</div>
+</div>
+<p class="tiny rv">Los bonos de preventa se entregan a quienes se inscriben antes del inicio. El Golden Ticket está sujeto a requisitos, fechas y bases oficiales.</p>
+
+<div class="guar rv"><b>Garantía</b>Si lo que viene en el examen no lo estudiamos en el curso, te devolvemos el 100% de tu inversión.</div>
+
+<p class="k rv" style="margin-top:30px" id="pago">Inscríbete aquí</p>
+<h3 class="rv bonh">Elige cómo <em>pagar</em></h3>
+<div class="pay rv">
+<div class="po open"><button class="ph">🏦 <span><b>Transferencia</b><i>Más rápido · desde la app de tu banco</i></span></button>
+<div class="pb">
+<div class="plans"><button class="pl on" data-plan="contado">De contado</button><button class="pl" data-plan="dos">2 pagos</button></div>
+<div class="sched" id="esched"></div>
+<div class="row"><div><small>Banco</small><b>Banco Azteca</b></div></div>
+<div class="row"><div><small>Beneficiario</small><b>Luis Alberto Valencia Ureña</b></div></div>
+<div class="row"><div><small>CLABE</small><b>1278 8800 1200 0447 08</b></div><button class="cp" data-v="127888001200044708">Copiar</button></div>
+<div class="row"><div><small>O a la tarjeta de débito</small><b>4027 6650 0195 3448</b></div><button class="cp" data-v="4027665001953448">Copiar</button></div>
+<div class="row"><div><small id="emlbl">Monto a transferir hoy</small><b id="emonto">$6,987 MXN</b></div><button class="cp" id="emcp" data-v="6987">Copiar</button></div>
+<p class="tiny">En "concepto" escribe tu nombre completo. Si tu banco no acepta la Ñ, escribe Urena.</p>
+<a class="wab" id="ewaT" target="_blank" rel="noopener" data-track="1">Ya pagué · Enviar comprobante</a>
+</div></div>
+<div class="po"><button class="ph">💳 <span><b>Tarjeta de débito o crédito</b><i>De contado o a 3 meses sin intereses</i></span></button>
+<div class="pb"><p class="tiny" style="margin-top:0">Pago seguro con Stripe. Con tarjeta de crédito puedes pagar en <b>3 meses sin intereses de $2,329</b>: marca la casilla "Pagar en cuotas (meses sin intereses)".</p>
+<a class="cta" href="https://buy.stripe.com/14AbJ02Jo70p7kT8jOgUM06" target="_blank" rel="noopener" data-track="1">Pagar con tarjeta</a></div></div>
+<div class="po"><button class="ph">🏪 <span><b>Efectivo en OXXO</b><i>Depósito a tarjeta · 2 depósitos</i></span></button>
+<div class="pb"><p class="tiny" style="margin-top:0">OXXO permite máximo $5,000 por depósito: haz uno de <b>$5,000</b> y otro de <b>$1,987</b>, y envía los 2 tickets.</p>
+<div class="row"><div><small>Número de tarjeta</small><b>4217 4701 9586 5726</b></div><button class="cp" data-v="4217470195865726">Copiar</button></div>
+<div class="row"><div><small>A nombre de</small><b>Luis Alberto Valencia Ureña</b></div></div>
+<a class="wab" data-wa="OXXO (2 depósitos)" target="_blank" rel="noopener" data-track="1">Ya pagué · Enviar mis 2 tickets</a></div></div>
+<div class="po"><button class="ph">💵 <span><b>Efectivo en Banco Azteca</b><i>Ventanilla, sucursal o Elektra</i></span></button>
+<div class="pb"><p class="tiny" style="margin-top:0">Pide un depósito a cuenta por <b>$6,987</b> a esta tarjeta.</p>
+<div class="row"><div><small>Número de tarjeta</small><b>4027 6650 0195 3448</b></div><button class="cp" data-v="4027665001953448">Copiar</button></div>
+<a class="wab" data-wa="depósito en Banco Azteca" target="_blank" rel="noopener" data-track="1">Ya pagué · Enviar comprobante</a></div></div>
+</div>
+<a class="help rv" data-wa="Duda" target="_blank" rel="noopener">💬 ¿Dudas para pagar? Escríbenos</a>
+<p class="tiny rv" style="margin-top:18px">Programa independiente de preparación. No afiliado ni avalado por USICAMM. La inscripción no garantiza la obtención del incentivo.</p>
 </div>
 </template>
 
@@ -416,7 +520,7 @@ async function loadCfg(first){const prev={...CFG};try{const r=await fetch(SB_URL
  if(!first&&!PREVIEW){if(CFG.calculadora_visible&&!prev.calculadora_visible)toast('🔓 Nuevo en tu resumen: <b>Calcula tu puntaje</b>');if(CFG.estratega_visible&&!prev.estratega_visible)toast('🔥 Nuevo en tu resumen: <b>ESTRATEGA PH 2027</b>')}
  if(first||prev.calculadora_visible!==CFG.calculadora_visible||prev.estratega_visible!==CFG.estratega_visible||prev.estratega_link!==CFG.estratega_link)applyCfg()}
 function spans(){const v=[...document.querySelectorAll('#grid .tile')].filter(t=>!t.classList.contains('hidden'));v.forEach(t=>t.classList.remove('span2','span3'));const r=v.length%3;if(r===1)v[v.length-1].classList.add('span3');else if(r===2)v[v.length-1].classList.add('span2')}
-function applyCfg(){document.querySelectorAll('[data-lock]').forEach(t=>{const was=t.classList.contains('hidden');t.classList.toggle('hidden',!vis(t.dataset.lock));if(was&&!t.classList.contains('hidden'))setTimeout(()=>t.classList.add('in'),60)});$('cta').href=CFG.estratega_link||'#';spans();buildDeck(true)}
+function applyCfg(){document.querySelectorAll('[data-lock]').forEach(t=>{const was=t.classList.contains('hidden');t.classList.toggle('hidden',!vis(t.dataset.lock));if(was&&!t.classList.contains('hidden'))setTimeout(()=>t.classList.add('in'),60)});spans();buildDeck(true)}
 function toast(h){const t=$('toast');t.innerHTML=h;t.classList.add('on');buzz();setTimeout(()=>t.classList.remove('on'),3800)}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 
@@ -476,7 +580,17 @@ function wirePanes(){
  const grp=()=>{const f=$('gf').value,n=NIV.find(x=>x[0]===$('gnv').value);document.querySelectorAll('.g').forEach(g=>g.classList.remove('on'));if(!f||!n){$('gout').textContent='Elige tu función y tu nivel para ver tu grupo.';return}const g=['ATP','Dirección','Supervisión'].includes(f)?n[2]:n[1];document.querySelector(`.g[data-g="${g}"]`).classList.add('on');buzz();$('gout').innerHTML=`Estás en el <b>Grupo ${g}</b>: compites contra ${GT[g]} de tu estado.`};
  ['gf','gnv'].forEach(id=>$(id).addEventListener('change',grp));
  S.chk=S.chk||{};document.querySelectorAll('.item').forEach(i=>{if(S.chk[i.dataset.k])i.setAttribute('aria-pressed','true');i.addEventListener('click',()=>{const on=i.getAttribute('aria-pressed')!=='true';i.setAttribute('aria-pressed',String(on));S.chk[i.dataset.k]=on;save();buzz();chkMeter()})});
- $('cta').addEventListener('click',()=>sync({clic_estratega:true}));
+ const WAN='522286070653',fm=n=>'$'+n.toLocaleString('es-MX');
+ const waHref=m=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(m);
+ document.querySelectorAll('.estr [data-wa]').forEach(el=>{const t=el.dataset.wa;const upd=()=>el.href=waHref(t==='Duda'?'Hola Profe Luis, tengo una duda o problema para pagar el Estratega PH.':`Hola Profe Luis, ya pagué el Estratega PH por ${t}. Te envío mi comprobante. Mi nombre completo es: ${S.nombre||''}`);upd();el.addEventListener('pointerdown',upd)});
+ const PL={contado:{n:'pago de contado',p:[['Hoy',6987]]},dos:{n:'2 pagos',p:[['Hoy',1000],['15 de diciembre',5987]]}};
+ const setPl=k=>{const pl=PL[k];document.querySelectorAll('.estr .pl').forEach(b=>b.classList.toggle('on',b.dataset.plan===k));$('esched').innerHTML=pl.p.map((x,i)=>`<div class="${i?'':'hoy'}"><span>${pl.p.length>1?'Pago '+(i+1)+' · ':''}${x[0]}</span><b>${fm(x[1])} MXN</b></div>`).join('');const h=pl.p[0][1];$('emonto').textContent=fm(h)+' MXN';$('emcp').dataset.v=String(h);$('emlbl').textContent=pl.p.length>1?'Primer pago (hoy)':'Monto a transferir hoy';$('ewaT').href=waHref(`Hola Profe Luis, ya hice mi pago del Estratega PH por transferencia (${pl.n}${pl.p.length>1?', primer pago de '+fm(h):''}). Te envío mi comprobante. Mi nombre completo es: ${S.nombre||''}`)};
+ document.querySelectorAll('.estr .pl').forEach(b=>b.addEventListener('click',()=>{buzz();setPl(b.dataset.plan)}));setPl('contado');
+ document.querySelectorAll('.estr .ph').forEach(h=>h.addEventListener('click',()=>{const c=h.parentElement,o=!c.classList.contains('open');document.querySelectorAll('.estr .po').forEach(x=>x.classList.remove('open'));if(o)c.classList.add('open');buzz()}));
+ document.querySelectorAll('.estr .cp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.v)}catch(e){}b.textContent='¡Copiado!';b.classList.add('ok');buzz();setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1600)}));
+ document.querySelectorAll('.estr [data-track]').forEach(a=>a.addEventListener('click',()=>sync({clic_estratega:true})));
+ document.querySelectorAll('.estr [data-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$('track'),el=$(a.dataset.scroll);t.scrollTo({top:el.getBoundingClientRect().top-t.getBoundingClientRect().top+t.scrollTop-70,behavior:reduce?'auto':'smooth'});sync({clic_estratega:true})}));
+ const ECD=new Date('2026-12-16T19:30:00-06:00');setInterval(()=>{let x=Math.max(0,Math.floor((ECD-Date.now())/1000));$('ed').textContent=Math.floor(x/86400);x%=86400;$('eh').textContent=Math.floor(x/3600);x%=3600;$('em').textContent=Math.floor(x/60);$('es').textContent=x%60},1000);
 }
 function chkMeter(){const n=Object.values(S.chk||{}).filter(Boolean).length,tot=5;if($('mt')){$('mt').style.width=(n/tot*100)+'%';$('mt-t').textContent=`${n} de ${tot}`}document.querySelectorAll('[data-live=chk]').forEach(e=>e.textContent=`${n} de ${tot} listos`);if($('tmini'))$('tmini').style.width=(n/tot*100)+'%'}
 
