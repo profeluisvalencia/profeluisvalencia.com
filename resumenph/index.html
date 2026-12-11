@@ -548,7 +548,7 @@ $('gform').addEventListener('submit',async e=>{e.preventDefault();const n=$('gna
  const go=$('gform').querySelector('.go');const lbl=go.innerHTML;go.disabled=true;go.innerHTML='Verificando tu acceso…';$('e3').style.display='none';
  const st=await estado(w);go.disabled=false;go.innerHTML=lbl;
  if(st==='error'){$('e3').innerHTML='No pudimos verificar tu acceso. Revisa tu conexión e inténtalo de nuevo.';$('e3').style.display='block';buzz();return}
- if(st==='prospecto'&&!PREVIEW){$('e3').innerHTML='Este número no aparece entre quienes tomaron la clase <b>Análisis del Acuerdo PH 2027</b>. Revisa que sea el mismo WhatsApp con el que pagaste.<a class="e3wa" target="_blank" rel="noopener" href="https://wa.me/522286070653?text='+encodeURIComponent('Hola Profe Luis, pagué la clase Análisis del Acuerdo PH 2027 y no puedo entrar al resumen. Mi nombre es: '+n+' y mi WhatsApp: '+w)+'">💬 Ya pagué y no puedo entrar</a>';$('e3').style.display='block';buzz();return}
+ if(st==='prospecto'){$('e3').innerHTML='Este número no aparece entre quienes tomaron la clase <b>Análisis del Acuerdo PH 2027</b>. Revisa que sea el mismo WhatsApp con el que pagaste.<a class="e3wa" target="_blank" rel="noopener" href="https://wa.me/522286070653?text='+encodeURIComponent('Hola Profe Luis, pagué la clase Análisis del Acuerdo PH 2027 y no puedo entrar al resumen. Mi nombre es: '+n+' y mi WhatsApp: '+w)+'">💬 Ya pagué y no puedo entrar</a>';$('e3').style.display='block';buzz();return}
  S.id=S.id||uid();S.nombre=n;S.wa=w;S.st=st;S.vistas=S.vistas||[];save();sync({visita:true});buzz();applySt();openBoard(true)});
 
 const TILES=[
