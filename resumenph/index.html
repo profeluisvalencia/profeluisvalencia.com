@@ -458,7 +458,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <p class="k rv">Preventa · Promoción Horizontal 2027</p>
 <h2 class="rv">ESTRATEGA <em>PH 2027</em></h2>
 <div class="stbox st-pagado"><b>Ya eres Estratega 💚</b><p>Tu lugar está confirmado. Nos vemos el miércoles 16 de diciembre a las 7:30 pm (CDMX).</p><p>Si tienes alguna duda de tu inscripción, escríbenos.</p><a class="help" data-wa="Duda" target="_blank" rel="noopener">💬 Escribir a mi equipo</a></div>
-<div class="stbox st-apartado"><b>Ya apartaste tu lugar 🙌</b><p>Solo te falta liquidar <strong>$5,987</strong> antes del 15 de diciembre para asegurar tu lugar y tus bonos.</p><a class="cta" href="#pago" data-scroll="pago">Liquidar mi lugar</a></div>
+<div class="stbox st-apartado"><b>Ya apartaste tu lugar 🙌</b><p>Solo te falta liquidar <strong>$4,987</strong> antes del 15 de diciembre para asegurar tu lugar y tus bonos.</p><a class="cta" href="#pago" data-scroll="pago">Liquidar mi lugar</a></div>
 <div class="of">
 <p class="lead rv">Deja de prepararte a ciegas. Entrena con método, mentores y una ruta clara hacia tu Promoción Horizontal 2027.</p>
 <div class="ecd rv"><small>La preventa termina en</small><div class="u"><div><b id="ed">0</b><span>días</span></div><div><b id="eh">0</b><span>hrs</span></div><div><b id="em">0</b><span>min</span></div><div><b id="es">0</b><span>seg</span></div></div><small>Inicio: miércoles 16 de diciembre, 7:30 pm (CDMX)</small></div>
@@ -560,7 +560,7 @@ function toast(h){const t=$('toast');t.innerHTML=h;t.classList.add('on');buzz();
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 
 async function estado(w){try{const r=await fetch(SB_URL+'/rest/v1/rpc/resumen_ph27_estado',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({w:w||S.wa})});if(!r.ok)return 'error';return await r.json()}catch(e){return 'error'}}
-function applySt(){const st=['pagado','apartado'].includes(S.st)?S.st:'prospecto';const p=document.querySelector('.pane.estr');if(p)p.dataset.st=st;const tile=document.querySelector('[data-open=estratega] .st');if(tile)tile.textContent=st==='pagado'?'Ya eres Estratega 💚':st==='apartado'?'Liquida tu lugar':'Prepara tus 30 puntos';if(st==='apartado'&&window.__setPl){window.__setPl('liq');document.querySelectorAll('.oxr').forEach(e=>e.textContent='$987');document.querySelectorAll('.azm').forEach(e=>e.textContent='$5,987')}}
+function applySt(){const st=['pagado','apartado'].includes(S.st)?S.st:'prospecto';const p=document.querySelector('.pane.estr');if(p)p.dataset.st=st;const tile=document.querySelector('[data-open=estratega] .st');if(tile)tile.textContent=st==='pagado'?'Ya eres Estratega 💚':st==='apartado'?'Liquida tu lugar':'Prepara tus 30 puntos';if(st==='apartado'&&window.__setPl){window.__setPl('liq');document.querySelectorAll('.oxr').forEach(e=>{const p=e.closest('p');if(p)p.innerHTML='Haz <b>un solo depósito</b> de <b>$4,987</b> y envía tu ticket.'});document.querySelectorAll('.azm').forEach(e=>e.textContent='$4,987')}}
 $('gform').addEventListener('submit',async e=>{e.preventDefault();const n=$('gname').value.trim(),w=$('gwa').value.replace(/\D/g,'');$('e1').style.display=n.length>1?'none':'block';$('e2').style.display=w.length===10?'none':'block';if(n.length<2||w.length!==10){buzz();return}
  const go=$('gform').querySelector('.go');const lbl=go.innerHTML;go.disabled=true;go.innerHTML='Verificando tu acceso…';$('e3').style.display='none';
  const st=await estado(w);go.disabled=false;go.innerHTML=lbl;
@@ -624,7 +624,7 @@ function wirePanes(){
  const WAN='522286070653',fm=n=>'$'+n.toLocaleString('es-MX');
  const waHref=m=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(m);
  document.querySelectorAll('.estr [data-wa]').forEach(el=>{const t=el.dataset.wa;const upd=()=>el.href=waHref(t==='Duda'?'Hola Profe Luis, tengo una duda o problema para pagar el Estratega PH.':`Hola Profe Luis, ya pagué el Estratega PH por ${t}. Te envío mi comprobante. Mi nombre completo es: ${S.nombre||''}`);upd();el.addEventListener('pointerdown',upd)});
- const PL={contado:{n:'pago de contado',p:[['Hoy',6987]]},dos:{n:'2 pagos',p:[['Hoy',1000],['15 de diciembre',5987]]},liq:{n:'liquidación de mi apartado',p:[['Hoy',5987]]}};
+ const PL={contado:{n:'pago de contado',p:[['Hoy',6987]]},dos:{n:'2 pagos',p:[['Hoy',2000],['15 de diciembre',4987]]},liq:{n:'liquidación de mi apartado',p:[['Hoy',4987]]}};
  window.__setPl=k=>setPl(k);
  const setPl=k=>{const pl=PL[k];document.querySelectorAll('.estr .pl').forEach(b=>b.classList.toggle('on',b.dataset.plan===k));$('esched').innerHTML=pl.p.map((x,i)=>`<div class="${i?'':'hoy'}"><span>${pl.p.length>1?'Pago '+(i+1)+' · ':''}${x[0]}</span><b>${fm(x[1])} MXN</b></div>`).join('');const h=pl.p[0][1];$('emonto').textContent=fm(h)+' MXN';$('emcp').dataset.v=String(h);$('emlbl').textContent=pl.p.length>1?'Primer pago (hoy)':'Monto a transferir hoy';$('ewaT').href=waHref(`Hola Profe Luis, ya hice mi pago del Estratega PH por transferencia (${pl.n}${pl.p.length>1?', primer pago de '+fm(h):''}). Te envío mi comprobante. Mi nombre completo es: ${S.nombre||''}`)};
  document.querySelectorAll('.estr .pl').forEach(b=>b.addEventListener('click',()=>{buzz();setPl(b.dataset.plan)}));setPl('contado');
