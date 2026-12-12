@@ -333,12 +333,13 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .epop .ins{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:16px;border:0;border-radius:999px;background:#25D366;color:#fff;font-weight:700;font-size:19px;cursor:pointer}
 </style>
 <style>
-#board .tile.c-red{grid-column:1/-1;background:#E3242B;color:#fff;border:0;box-shadow:0 12px 30px rgba(227,36,43,.4)}
+#board .tile.c-red{background:#E3242B;color:#fff;border:0;box-shadow:0 12px 30px rgba(227,36,43,.4)}
 #board .tile.c-red h3,#board .tile.c-red .st{color:#fff}
 #board .tile.c-red .ic{background:rgba(0,0,0,.25)}
 #board .tile.c-red .arr{background:#fff;color:#E3242B}
 .pane.grab .vwrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .pane.grab .vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#board #grid:has(.tile[data-open=calculadora]:not(.hidden)) .tile.estr{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -590,9 +591,9 @@ const TILES=[
  {id:'grupos',ic:'👥',h:'¿Contra quién compito?',st:'Tu grupo G1 a G5',c:'c-gray'},
  {id:'blindaje',ic:'🛡️',h:'Mi checklist',st:'',c:'c-blue',live:'chk'},
  {id:'recurso',ic:'📩',h:'Si algo sale mal',st:'15 días para tu recurso',c:'c-gray'},
- {id:'calculadora',ic:'🧮',h:'Calculadora',st:'Tus puntos exactos',c:'c-green',lock:'calculadora'},
- {id:'estratega',ic:'🔥',h:'ESTRATEGA PH 2027',st:'Prepara tus 30 puntos',c:'estr',lock:'estratega'},
-  {id:'grabacion',ic:'🎬',h:'Grabación de la clase',st:'Mírala completa aquí',c:'c-red'}];
+ {id:'calculadora',ic:'🧮',h:'Calculadora',st:'Tus puntos exactos',c:'c-dark',lock:'calculadora'},
+  {id:'grabacion',ic:'🎬',h:'Grabación de la clase',st:'Mírala completa aquí',c:'c-red'},
+ {id:'estratega',ic:'🔥',h:'ESTRATEGA PH 2027',st:'Prepara tus 30 puntos',c:'estr',lock:'estratega'}];
 function renderGrid(){$('grid').innerHTML=TILES.map(t=>`<button class="tile ${t.c}${t.lock?' hidden':''}" data-open="${t.id}" ${t.lock?`data-lock="${t.lock}"`:''}><span class="ic" aria-hidden="true">${t.ic}</span>${t.lock?'<span class="badge">NUEVO</span>':''}<span class="arr" aria-hidden="true">→</span><div><h3>${t.h}</h3><p class="st" ${t.live?`data-live="${t.live}"`:''}>${t.st}</p>${t.live==='chk'?'<div class="mini"><i id="tmini"></i></div>':''}</div></button>`).join('');
  $('grid').querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>openDeck(b.dataset.open,e)))}
 function openBoard(first){$('hi').textContent=`Hola, ${(S.nombre||'maestra').split(' ')[0]} 👋`;show('board');const ts=[...document.querySelectorAll('.tile')];ts.forEach(t=>t.classList.remove('in'));ts.forEach((t,i)=>setTimeout(()=>t.classList.add('in'),reduce?0:60*i+(first?120:0)));chkMeter();tick()}
