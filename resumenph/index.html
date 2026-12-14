@@ -468,11 +468,11 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <div class="pane dark estr" data-id="estratega" data-t="ESTRATEGA PH 2027">
 <p class="k rv">Preventa · Promoción Horizontal 2027</p>
 <h2 class="rv">ESTRATEGA <em>PH 2027</em></h2>
-<div class="stbox st-pagado"><b>Ya eres Estratega 💚</b><p>Tu lugar está confirmado. Nos vemos el miércoles 16 de diciembre a las 7:30 pm (CDMX).</p><p>Si tienes alguna duda de tu inscripción, escríbenos.</p><a class="help" data-wa="Duda" target="_blank" rel="noopener">💬 Escribir a mi equipo</a></div>
+<div class="stbox st-pagado"><b>Ya eres Estratega 💚</b><p>Tu lugar está confirmado. Nos vemos el miércoles 16 de diciembre a las 8:00 pm (CDMX).</p><p>Si tienes alguna duda de tu inscripción, escríbenos.</p><a class="help" data-wa="Duda" target="_blank" rel="noopener">💬 Escribir a mi equipo</a></div>
 <div class="stbox st-apartado"><b>Ya apartaste tu lugar 🙌</b><p>Solo te falta liquidar <strong>$4,987</strong> antes del 15 de diciembre para asegurar tu lugar y tus bonos.</p><a class="cta" href="#pago" data-scroll="pago">Liquidar mi lugar</a></div>
 <div class="of">
 <p class="lead rv">Deja de prepararte a ciegas. Entrena con método, mentores y una ruta clara hacia tu Promoción Horizontal 2027.</p>
-<div class="ecd rv"><small>La preventa termina en</small><div class="u"><div><b id="ed">0</b><span>días</span></div><div><b id="eh">0</b><span>hrs</span></div><div><b id="em">0</b><span>min</span></div><div><b id="es">0</b><span>seg</span></div></div><small>Inicio: miércoles 16 de diciembre, 7:30 pm (CDMX)</small></div>
+<div class="ecd rv"><small>La preventa termina en</small><div class="u"><div><b id="ed">0</b><span>días</span></div><div><b id="eh">0</b><span>hrs</span></div><div><b id="em">0</b><span>min</span></div><div><b id="es">0</b><span>seg</span></div></div><small>Inicio: miércoles 16 de diciembre, 8:00 pm (CDMX)</small></div>
 <div class="price rv"><div><span class="lbl">Precio 2027</span><s>$8,987</s></div><div><span class="lbl">Preventa</span><b>$6,987</b><span class="mxn">MXN</span></div></div>
 <a class="cta rv" href="#pago" data-scroll="pago">Quiero inscribirme</a>
 <div class="proof rv"><div class="big">+<span class="cnt" data-to="2235">0</span></div><p>maestros ya ganaron su promoción con el Profe Luis</p></div>
@@ -651,7 +651,7 @@ function wirePanes(){
  document.querySelectorAll('.estr .cp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.v)}catch(e){}b.textContent='¡Copiado!';b.classList.add('ok');buzz();setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},1600)}));
  document.querySelectorAll('.estr [data-track]').forEach(a=>a.addEventListener('click',()=>sync({clic_estratega:true})));
  document.querySelectorAll('.estr [data-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$('track'),el=$(a.dataset.scroll);t.scrollTo({top:el.getBoundingClientRect().top-t.getBoundingClientRect().top+t.scrollTop-70,behavior:reduce?'auto':'smooth'});sync({clic_estratega:true})}));
- const ECD=new Date('2026-12-16T19:30:00-06:00');setInterval(()=>{let x=Math.max(0,Math.floor((ECD-Date.now())/1000));$('ed').textContent=Math.floor(x/86400);x%=86400;$('eh').textContent=Math.floor(x/3600);x%=3600;$('em').textContent=Math.floor(x/60);$('es').textContent=x%60},1000);
+ const ECD=new Date('2026-12-16T20:00:00-06:00');setInterval(()=>{let x=Math.max(0,Math.floor((ECD-Date.now())/1000));$('ed').textContent=Math.floor(x/86400);x%=86400;$('eh').textContent=Math.floor(x/3600);x%=3600;$('em').textContent=Math.floor(x/60);$('es').textContent=x%60},1000);
 }
 function chkMeter(){const n=Object.values(S.chk||{}).filter(Boolean).length,tot=5;if($('mt')){$('mt').style.width=(n/tot*100)+'%';$('mt-t').textContent=`${n} de ${tot}`}document.querySelectorAll('[data-live=chk]').forEach(e=>e.textContent=`${n} de ${tot} listos`);if($('tmini'))$('tmini').style.width=(n/tot*100)+'%'}
 
