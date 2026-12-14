@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu duda para la sesión · Acuerdo PH 2027 · Profe Luis Valencia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--neon:#BDFF00;--dark:#0D0814;--blue:#0066FF;--soft:#B9B4C7}
+*{box-sizing:border-box}body{margin:0;background:var(--dark);color:#F6F5F0;font-family:'DM Sans',system-ui,sans-serif;min-height:100vh}
+.w{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+.tag{display:inline-block;background:var(--neon);color:var(--dark);font-weight:700;font-size:12px;letter-spacing:.08em;padding:5px 10px;border-radius:99px}
+h1{font-family:'Bebas Neue',sans-serif;font-size:46px;line-height:.95;margin:14px 0 8px;letter-spacing:.01em}h1 em{color:var(--neon);font-style:normal}
+p.l{color:var(--soft);margin:0 0 22px;line-height:1.45}
+.card{background:#17111F;border:1px solid #2A2236;border-radius:18px;padding:20px}
+label{display:block;font-weight:700;margin:16px 0 6px;font-size:15px}label:first-child{margin-top:0}
+small{color:var(--soft);font-weight:400}
+input,select,textarea{width:100%;background:#0D0814;border:1px solid #3A3248;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;font-size:16px}
+textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--neon);border-color:transparent}
+.opts{display:grid;gap:8px}.opt{display:flex;gap:10px;align-items:center;background:#0D0814;border:1px solid #3A3248;border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:500}
+.opt input{width:auto;accent-color:#BDFF00}.opt.on{border-color:var(--neon)}
+button{width:100%;margin-top:22px;background:var(--neon);color:var(--dark);border:0;border-radius:14px;padding:16px;font-weight:700;font-size:17px;cursor:pointer}
+button:disabled{opacity:.6}
+.err{color:#FF6B6B;margin-top:12px;font-size:14px;min-height:18px}
+.ok{text-align:center;padding:30px 10px}.ok h2{font-family:'Bebas Neue';font-size:40px;margin:10px 0;color:var(--neon)}
+.foot{color:#6E6880;font-size:12px;text-align:center;margin-top:22px}
+</style></head><body><div class="w">
+<span class="tag">SESIÓN DE CIERRE · HOY 7:30 PM</span>
+<h1>Envíame tu <em>duda</em> y la resolvemos en vivo</h1>
+<p class="l">Taller de Análisis del Acuerdo PH 2027. Cuéntame qué te preocupa del proceso y hoy en la sesión de Preguntas y Respuestas la contesto.</p>
+<form class="card" id="f" novalidate>
+<label for="n">Nombre completo</label><input id="n" autocomplete="name" required maxlength="120">
+<label for="w">WhatsApp <small>(10 dígitos, el de tu inscripción)</small></label><input id="w" inputmode="numeric" required maxlength="14" placeholder="2281234567">
+<label for="fu">Tu función</label><select id="fu"><option value="">Elige…</option><option>Docente</option><option>Directivo</option><option>ATP</option><option>Supervisión</option><option>Otra</option></select>
+<label for="ni">Tu nivel</label><select id="ni"><option value="">Elige…</option><option>Inicial</option><option>Preescolar</option><option>Primaria</option><option>Secundaria</option><option>Telesecundaria</option><option>Educación especial</option><option>Educación física</option><option>Otro</option></select>
+<label for="d">¿Cuál es tu duda principal sobre la Promoción Horizontal 2027?</label><textarea id="d" required maxlength="1500" placeholder="Escríbela con tus palabras…"></textarea>
+<label>¿Qué es lo que más te frena para prepararte en serio?</label>
+<div class="opts" id="fr">
+<label class="opt"><input type="radio" name="fr" value="Dinero"> Dinero</label>
+<label class="opt"><input type="radio" name="fr" value="Tiempo"> Tiempo</label>
+<label class="opt"><input type="radio" name="fr" value="No sé si cumplo requisitos"> No sé si cumplo los requisitos</label>
+<label class="opt"><input type="radio" name="fr" value="No sé por dónde empezar"> No sé por dónde empezar</label>
+<label class="opt"><input type="radio" name="fr" value="Otro"> Otro</label>
+</div>
+<input id="fo" placeholder="¿Cuál?" maxlength="300" style="display:none;margin-top:8px">
+<button id="b" type="submit">Enviar mi duda</button>
+<div class="err" id="e"></div>
+</form>
+<div class="card ok" id="ok" style="display:none"><div style="font-size:44px">🙌</div><h2>¡Recibida!</h2><p class="l" id="okt">Gracias, la tomamos en cuenta para la sesión de hoy a las 7:30 pm. ¡Te esperamos!</p></div>
+<p class="foot">Profe Luis Valencia · Una respuesta por persona</p>
+</div>
+<script>
+const SB='https://zdblpcgyqltjpibftgng.supabase.co',K='sb_publishable_N2UlWlViNMgDPga2CvLIPw_hGM-2Vlh';
+const $=i=>document.getElementById(i);
+document.querySelectorAll('#fr input').forEach(r=>r.addEventListener('change',()=>{document.querySelectorAll('#fr .opt').forEach(o=>o.classList.toggle('on',o.querySelector('input').checked));$('fo').style.display=r.value==='Otro'&&r.checked?'block':'none'}));
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();$('e').textContent='';
+const n=$('n').value.trim(),w=$('w').value.replace(/\D/g,'').slice(-10),d=$('d').value.trim(),fr=(document.querySelector('#fr input:checked')||{}).value||null;
+if(n.length<2)return $('e').textContent='Escribe tu nombre completo.';
+if(w.length!==10)return $('e').textContent='Tu WhatsApp debe tener 10 dígitos.';
+if(d.length<3)return $('e').textContent='Escribe tu duda.';
+$('b').disabled=true;$('b').textContent='Enviando…';
+try{const r=await fetch(SB+'/rest/v1/dudas_ph27_taller',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nombre:n,whatsapp:w,funcion:$('fu').value||null,nivel:$('ni').value||null,duda:d,freno:fr,freno_otro:fr==='Otro'?($('fo').value.trim()||null):null})});
+if(r.status===409){$('f').style.display='none';$('okt').textContent='Ya habías enviado tu duda con este WhatsApp. Solo se recibe una por persona. ¡Nos vemos hoy a las 7:30 pm!';$('ok').style.display='block';return}
+if(!r.ok)throw 0;$('f').style.display='none';$('ok').style.display='block'}catch(x){$('e').textContent='No se pudo enviar. Intenta de nuevo.';$('b').disabled=false;$('b').textContent='Enviar mi duda'}});
+</script></body></html>
