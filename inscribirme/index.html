@@ -86,8 +86,8 @@ fbq('track','ViewContent',{content_name:'Inscripcion Estratega',content_category
       <span class="arrow">›</span>
     </button>
     <div class="body">
-      <p class="note" style="margin-top:0;display:none">Elige cómo quieres pagar por transferencia:</p>
-      <div class="plans" role="group" aria-label="Plan de pago" style="display:none">
+      <p class="note" style="margin-top:0">Elige cómo quieres pagar por transferencia:</p>
+      <div class="plans" role="group" aria-label="Plan de pago">
         <button class="plan on" data-plan="contado">Pago de contado</button>
         <button class="plan" data-plan="dos">2 pagos</button>
       </div>
@@ -195,7 +195,7 @@ document.querySelectorAll("[data-wa]").forEach(el => {
 });
 const PLANES = {
   contado: {nombre: "pago de contado", pagos: [["Hoy", 6987]]},
-  dos: {nombre: "2 pagos", pagos: [["Hoy", 2000], ["15 de diciembre", 4987]]},
+  dos: {nombre: "2 pagos", pagos: [["Hoy", 3000], ["14 de enero", 3987]]},
   tres: {nombre: "3 pagos", pagos: [["Hoy", 1000], ["30 de noviembre", 2000], ["15 de diciembre", 3987]]}
 };
 const tv = {...vals};
